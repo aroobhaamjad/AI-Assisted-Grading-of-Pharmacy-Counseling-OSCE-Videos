@@ -1,0 +1,175 @@
+{
+  "rubric_id": "RUB-001",
+  "title": "TCOP Counseling Rubric SBAN 571 with PFCC Concepts",
+  "total_points": 50,
+  "criteria": [
+        {
+            "criterion_id": "C01",
+            "name": "Name assessment",
+            "description": "Student states their name",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C02",
+            "name": "Introduction assessment",
+            "description": "Student introduces them self as the student pharmacist or intern",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C03",
+            "name": "Person-inquery assessment",
+            "description": "Student inquires whether the prescription is being picked up by the patient or caregiver",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C04",
+            "name": "Patient-information assessment",
+            "description": "Student confirms patient's identity with name and birthdate (address optional)",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C05",
+            "name": "Allergy assessment",
+            "description": "Student asks about any known allergies to medications or foods",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C06",
+            "name": "Current-medication assessment",
+            "description": "Student asks about current medications (including prescription, herbal, over the counter, homeopathic) that the patient is using",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C07",
+            "name": "Adherence assessment",
+            "description": "Student asks about adherence to current medications",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C08",
+            "name": "Reason-for-medication assessment",
+            "description": "Student asks 'What did the doctor tell you this is for?' or variation",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C09",
+            "name": "Dosage-instruction assessment",
+            "description": "Student asks 'How did the doctor tell you to take this?' or variation",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C10",
+            "name": "Expected-outcome assessment",
+            "description": "Student asks 'What did the doctor tell you to expect?' or variation",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C11",
+            "name": "Brand-and-generic-name assessment",
+            "description": "Student engages the patient/caregiver in a discussion of accurate brand AND generic name of the medication. Ex. This medication is called Afrin®, the generic name is oxymetazoline",
+            "max_score": 2
+        },
+        {
+            "criterion_id": "C12",
+            "name": "Reason-for-use assessment",
+            "description": "Student engages the patient/caregiver in a discussion of accurate reasons for use of medication. Ex. This medication is used for congestion due to colds or allergies",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C13",
+            "name": "Dosage-instruction assessment",
+            "description": "Student engages the patient/caregiver in a discussion of the accurate dosage, dosage form, AND route of administration of the medication. Ex. Spray twice in each nostril as needed for congestion.",
+            "max_score": 3
+        },
+        {
+            "criterion_id": "C14",
+            "name": "Duration-of-therapy assessment",
+            "description": "Student engages the patient/caregiver in a discussion of accurate duration of therapy. Ex. Use this medication as long as you have congestion, then stop taking it. It will not prevent future congestion.",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C15",
+            "name": "Appropriate-use assessment",
+            "description": "Student engages the patient/caregiver in a discussion of appropriate use of the medication by the patient. Ex. Do not use more than 2 doses in one 24-hour period.",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C16",
+            "name": "Side-effects assessment",
+            "description": "Student engages the patient/caregiver in a discussion of patient with accurate common and severe adverse effects of the medication. Ex. This medication can make your congestion worse if you use it too long.",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C17",
+            "name": "Side-effect-management assessment",
+            "description": "Student engages the patient/caregiver in a discussion of management strategies for side effects. Ex. To avoid rebound congestion, stop use after 3 to 5 days.",
+            "max_score": 2
+        },
+        {
+            "criterion_id": "C18",
+            "name": "Drug-interactions assessment",
+            "description": "Student engages the patient/caregiver in a discussion of accurate therapeutic interactions or contraindications that may be encountered. Ex. Do not use this medication if you have diabetes, hypertension, or heart disease.",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C19",
+            "name": "Efficacy-monitoring assessment",
+            "description": "Student engages the patient/caregiver in a discussion of accurate monitoring parameters for efficacy. Ex. This medication should work within a minute quickly to relieve your congestion.",
+            "max_score": 2
+        },
+        {
+            "criterion_id": "C20",
+            "name": "Safety-monitoring assessment",
+            "description": "Student engages the patient/caregiver in a discussion of accurate monitoring parameters for safety. Ex. If you have an allergic reaction, like swelling of the lips, mouth, or tongue, call your doctor or go to the ER immediately",
+            "max_score": 2
+        },
+        {
+            "criterion_id": "C21",
+            "name": "Storage assessment",
+            "description": "Student engages the patient/caregiver in a discussion of appropriate storage instructions.Ex. Store this medication in a cool, dry place out of the reach of children or pets.",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C22",
+            "name": "Missed-dose assessment",
+            "description": "Student engages the patient/caregiver in a discussion of accurate action to be taken in the event of a missed dose. Ex. If you forget a dose take the next one as soon as you remember, but do not double up a dose.",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C23",
+            "name": "Integration assessment",
+            "description": "Student engages the patient/caregiver in a discussion of how to integrate the therapy in their life.Ex. The medicine is to be taken twice a day. You can take one with breakfast, another at dinner.",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C24",
+            "name": "Teach-back assessment",
+            "description": "Student verifies patient/caregiver understanding of counseling using teach-back method. Ex. To make sure I covered everything, please tell me what this medication is for, how you will use it, and what you should expect while taking it (or variation) ",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C25",
+            "name": "Non-adherence assessment",
+            "description": "Student assesses potential reasons for non-adherence. Ex. Is there any reason you might not be able to use this medication in the way we discussed?",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C26",
+            "name": "Question-asking assessment",
+            "description": "Student asks the patient/caregiver: 'What questions do you have for me?' or variation",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C27",
+            "name": "Availability assessment",
+            "description": "Student engages the patient/caregiver in a discussion of their availability for any questions or assistance. Ex. If you think of any questions later, or have any concerns, you can stop by or call me at 212-851-1192.",
+            "max_score": 1
+        },
+        {
+            "criterion_id": "C28",
+            "name": "Information-accuracy assessment",
+            "description": "All information provided by the student was correct information or information that would cause no harm to the patient",
+            "max_score": 1
+        }
+    ]
+}
