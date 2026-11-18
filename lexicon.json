@@ -1,0 +1,33 @@
+{
+  "medications": [
+    "paracetamol", "acetaminophen", "ibuprofen", "aspirin", "naproxen", "diclofenac", "codeine", "co-codamol",
+    "morphine", "oxycodone", "tramadol", "amoxicillin", "co-amoxiclav", "flucloxacillin", "penicillin", "clarithromycin",
+    "azithromycin", "doxycycline", "trimethoprim", "nitrofurantoin", "ciprofloxacin", "metronidazole", "gentamicin", "vancomycin",
+    "metformin", "gliclazide", "glibenclamide", "empagliflozin", "insulin", "atorvastatin", "simvastatin", "rosuvastatin",
+    "ramipril", "lisinopril", "enalapril", "losartan", "candesartan", "amlodipine", "nifedipine", "bisoprolol",
+    "atenolol", "metoprolol", "propranolol", "furosemide", "bumetanide", "bendroflumethiazide", "spironolactone", "indapamide",
+    "digoxin", "amiodarone", "glyceryl trinitrate", "gtn", "warfarin", "apixaban", "rivaroxaban", "clopidogrel",
+    "heparin", "enoxaparin", "omeprazole", "lansoprazole", "ondansetron", "metoclopramide", "cyclizine", "loperamide",
+    "senna", "lactulose", "salbutamol", "albuterol", "beclometasone", "prednisolone", "prednisone", "hydrocortisone",
+    "dexamethasone", "levothyroxine", "carbimazole", "sertraline", "citalopram", "fluoxetine", "mirtazapine", "amitriptyline",
+    "diazepam", "lorazepam", "zopiclone", "haloperidol", "olanzapine", "risperidone", "lithium", "carbamazepine",
+    "phenytoin", "sodium valproate", "levetiracetam", "gabapentin", "pregabalin", "naloxone", "adrenaline", "epinephrine",
+    "atropine", "cetirizine", "loratadine", "chlorphenamine", "tamsulosin", "allopurinol", "colchicine", "methotrexate",
+    "folic acid", "tranexamic acid", "trulance", "metamucil", "vibrezi", "linzess", "amitiza", "entereg",
+    "relistor", "movantik", "symproic", "imodium", "pepcid", "zantac", "pred forte", "polymyxin B sulfate",
+    "poly B", "lidocaine", "polytrim"
+  ],
+  "terms": [
+    "contraindication", "contraindications", "contraindicated", "side effect", "side effects", "adverse effect", "adverse effects", "adverse reaction",
+    "allergy", "allergies", "allergic", "anaphylaxis", "half life", "bioavailability", "therapeutic range", "therapeutic index",
+    "loading dose", "maintenance dose", "overdose", "tolerance", "dependence", "withdrawal", "renal impairment", "hepatic impairment",
+    "kidney function", "liver function", "drug interaction", "drug interactions", "intravenous", "subcutaneous", "intramuscular", "sublingual",
+    "topical", "inhaled", "hypertension", "hypotension", "diabetes", "hypoglycaemia", "hyperglycaemia", "hyperkalaemia",
+    "hypokalaemia", "anaemia", "oedema", "angioedema", "bradycardia", "tachycardia", "arrhythmia", "nausea",
+    "vomiting", "diarrhoea", "constipation", "dizziness", "nephrotoxicity", "hepatotoxicity", "teratogenic", "pregnancy",
+    "breastfeeding", "antibiotic", "antibiotics", "analgesic", "anticoagulant", "antihypertensive", "antidepressant", "antipsychotic",
+    "antiemetic", "diuretic", "antihistamine", "statin", "statins", "beta blocker", "ace inhibitor", "proton pump inhibitor",
+    "nsaid", "nsaids", "opioid", "opioids", "corticosteroid", "steroid", "bronchodilator", "adherence",
+    "compliance", "insulin", "conjunctivitis", "glaucoma"
+  ]
+}

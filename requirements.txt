@@ -1,0 +1,37 @@
+# OSCE AI-assisted grading -- Python dependencies (tested with Python 3.12 on Windows, CPU only)
+#
+#   python -m venv .venv
+#   .venv\Scripts\activate            (Windows)
+#   pip install -r requirements.txt
+#
+# Also needed, installed separately (not pip packages):
+#   * FFmpeg (ffmpeg + ffprobe on PATH)       https://ffmpeg.org
+#   * Ollama, with the model pulled:          ollama pull llama3.1:8b
+#   * Node.js 18+ for the React frontend      https://nodejs.org
+#   * A Hugging Face token in .env (HF_TOKEN=...) with access to the pyannote diarization model
+#
+# Once everything works on your machine, record the exact versions you have:
+#   pip freeze > requirements-lock.txt
+
+# --- speech: Steps 2-3 (pulls in torch ~=2.8, faster-whisper, pyannote.audio >=4) ---
+whisperx==3.8.6
+pyannote.metrics>=4.2.0          # DER in evaluate_diarization.py (also a pyannote.audio dependency)
+
+# --- Step 7: semantic matching (local embeddings) ---
+sentence-transformers>=3.0,<7
+
+# --- Steps 4-8 and evaluation ---
+requests>=2.31
+rapidfuzz>=3.0
+openpyxl>=3.1
+numpy>=2.1
+python-dotenv>=1.0
+
+# --- API (api.py) ---
+fastapi>=0.115
+uvicorn[standard]>=0.30
+python-multipart>=0.0.9          # file uploads
+
+# --- tests (python -m pytest tests -q) ---
+pytest>=8.0
+httpx>=0.27                      # used by FastAPI's TestClient
