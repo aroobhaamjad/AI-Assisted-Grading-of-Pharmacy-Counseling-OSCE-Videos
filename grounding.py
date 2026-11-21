@@ -124,7 +124,11 @@ class RxNormClient:
         if tty == INGREDIENT_TTY:
             props = self.properties(rxcui) or {}
             return [{"rxcui": rxcui, "name": props.get("name")}]
-        data = self._get(f"/rxcui/{rxcui}/related.json", {"tty": INGREDIENT_TTY})
+        return self.related(rxcui, INGREDIENT_TTY)
+
+    def related(self, rxcui: str, tty: str) -> list[dict]:
+        """Concepts of term type `tty` related to `rxcui` (e.g. tty="BN": brand names of an ingredient)."""
+        data = self._get(f"/rxcui/{rxcui}/related.json", {"tty": tty})
         out = []
         for group in (data.get("relatedGroup") or {}).get("conceptGroup") or []:
             for prop in group.get("conceptProperties") or []:

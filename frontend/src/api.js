@@ -30,11 +30,13 @@ export const api = {
   rubric: () => request("/api/rubric"),
   videos: () => request("/api/videos"),
   video: (id) => request(`/api/videos/${id}`),
-  upload: (file) => {
+  upload: (file, medications = "") => {
     const form = new FormData();
     form.append("file", file);
+    form.append("medications", medications);
     return request("/api/videos", { method: "POST", body: form });
   },
+  setMedications: (id, medications) => request(`/api/videos/${id}/medications`, json("PUT", { medications })),
   process: (id, opts) => request(`/api/videos/${id}/process`, json("POST", opts)),
   transcript: (id) => request(`/api/videos/${id}/transcript`),
   grade: (id) => request(`/api/videos/${id}/grade`),
@@ -61,3 +63,18 @@ export function fmtDuration(sec) {
 
 export const pct = (x) => (x === null || x === undefined ? "–" : `${(x * 100).toFixed(1)}%`);
 export const num = (x, d = 3) => (x === null || x === undefined ? "–" : Number(x).toFixed(d));
+
+// "Viberzi (generic: eluxadoline)" for each station medication
+export function stationText(station) {
+  if (!station || !station.medications || station.medications.length === 0) return "";
+  return station.medications
+    .map((m) => {
+      const other = [];
+      const brand = (m.brand || []).filter((b) => b.toLowerCase() !== m.entered.toLowerCase());
+      const generic = (m.generic || []).filter((g) => g.toLowerCase() !== m.entered.toLowerCase());
+      if (generic.length) other.push(`generic: ${generic.join(", ")}`);
+      if (brand.length) other.push(`brand: ${brand.join(", ")}`);
+      return other.length ? `${m.entered} (${other.join("; ")})` : m.entered;
+    })
+    .join(", ");
+}

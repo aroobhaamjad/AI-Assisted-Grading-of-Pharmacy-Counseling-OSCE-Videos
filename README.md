@@ -1,2 +1,136 @@
-# AI-Assisted-Grading-of-Pharmacy-Counseling-OSCE-Videos
-Develop an AI-assisted pipeline that processes OSCE videos using speech-to-text and speaker diarization, extracts clinically relevant entities and counseling behaviors, semantically matches extracted evidence to rubric criteria, and generates criterion-level scores and evidence-based feedback.
+# AI-Assisted Grading of Pharmacy Counseling OSCE Recordings
+
+A decision-support prototype: an OSCE recording goes in; rubric score **suggestions** with
+timestamped evidence, confidence and feedback come out. The instructor reviews them in a web
+app and makes the final grade. Everything runs locally (CPU is fine); no transcript text leaves
+the machine. The only external call is the RxNorm lookup of medication names (see *Privacy*).
+
+```
+Video/audio → Ingestion → FFmpeg audio → WhisperX transcript → Speaker diarization
+  → Entity & behaviour extraction (Ollama) → RxNorm grounding
+  → Semantic matching (Sentence-Transformers) → Evidence-grounded LLM grading (Ollama)
+  → Instructor review (React app) → Evaluation
+```
+
+## Project layout
+
+| File | Stage | Output |
+|---|---|---|
+| `ingestion.py` | 1. Register + validate a recording, anonymous ID | `data/raw/`, `data/database/pipeline.db` |
+| `transcription.py` | 2. FFmpeg → WAV, WhisperX transcript + alignment | `data/audio/`, `data/transcripts/` |
+| `diarization.py` | 3. Speaker diarization (WhisperX / pyannote) | `data/diarized/` |
+| `extraction.py`, `grounding.py` | 4. Entities + counseling behaviours, RxNorm | `data/entities/` |
+| `annotation.py` | 5. Human gold-standard workbooks, dev/test split | `data/gold/` |
+| `semantic_matching.py` | 7. Candidate evidence per rubric criterion | `data/semantic_matches/` |
+| `grading.py` | 8. Evidence-grounded LLM grading | `data/results/` |
+| `scoring.py` | Rule-based baseline grader (for comparison) | `data/results_rule_based/` |
+| `pipeline.py` | Runs stages 2–8 for one recording | |
+| `api.py` | FastAPI backend | reviews in the database + `data/reviews/` |
+| `frontend/` | React instructor app | |
+| `evaluation_transcription.py` | WER, medication/dose accuracy | `data/evaluations/<id>.json`, `summary.json` |
+| `evaluate_diarization.py` | DER (`--save` to keep the result) | `data/evaluations/diarization_<id>.json` |
+| `evaluate_extraction.py` | Extraction P/R/F1 | `data/evaluations/extraction_eval_<split>.json` |
+| `evaluate_matching.py` | Matching + validated-evidence P/R/F1, recall@k | `data/evaluations/matching_eval_<split>.json` |
+| `evaluate_grading.py` | AI vs instructor: kappa, agreement, ICC | `data/evaluations/grading_agreement_<split>.json` |
+
+Configuration files (in `data/`, versioned): `data/rubric/rubric.json`,
+`data/rubric/partial_credit.json`, `data/glossary/medications.json`; plus `lexicon.json` in the project root.
+
+## Setup (Windows, once)
+
+1. Install **Python 3.12**, **FFmpeg** (on PATH), **Ollama**, **Node.js 18+**.
+2. In the project folder:
+   ```bat
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   ollama pull llama3.1:8b
+   cd frontend
+   npm install
+   npm run build
+   cd ..
+   ```
+3. `.env` in the project folder must contain `HF_TOKEN=...` (Hugging Face token with access to the
+   pyannote diarization model).
+4. The first semantic-matching run downloads the embedding model
+   (`sentence-transformers/all-MiniLM-L6-v2`, ~90 MB) from Hugging Face; after that it is cached locally.
+
+## Running the demo
+
+```bat
+.venv\Scripts\activate
+uvicorn api:app --host 127.0.0.1 --port 8000
+```
+Open **http://127.0.0.1:8000**. (Ollama must be running for extraction and grading; the top bar shows
+whether the app can reach it.)
+
+1. **Recordings**: drag in a recording, press **Process**. Stages run one recording at a time in the
+   background; the stage chips turn green as they finish. Use *Re-run from …* to redo a stage.
+2. **Review**: each criterion shows the AI score, confidence, *Review* flag, evidence (click a timestamp
+   to play the audio there and highlight the line), justification, feedback and evidence gaps.
+   Set the instructor score, add comments, **Save draft** or **Finalize grade**. Every saved version
+   and every changed score is logged (`GET /api/videos/{id}/review/history`).
+3. **Evaluation**: shows every metric file in `data/evaluations`; **Recompute** refreshes the AI-vs-instructor agreement.
+
+Frontend development with hot reload: run the API as above, then `cd frontend && npm run dev`
+and open http://localhost:5173.
+
+API documentation (all endpoints, try them in the browser): http://127.0.0.1:8000/docs
+
+## Running stages from the command line
+
+| Command | What it does |
+|---|---|
+| `python pipeline.py --ingest path\to\recording.mp4` | register, then run every stage |
+| `python pipeline.py OSCE_0001` | run only the stages whose output is missing |
+| `python pipeline.py OSCE_0001 --from match` | redo matching and grading |
+| `python semantic_matching.py OSCE_0001` | Stage 7 only |
+| `python grading.py OSCE_0001 --criteria C05,C16` | quick test of the grader on two criteria |
+| `python grading.py OSCE_0001 --dry-run` | print the grader prompts, call nothing |
+Your four recordings that are already diarized only need: `python pipeline.py OSCE_000X`
+(it skips the stages whose output already exists).
+
+## Evaluation workflow
+
+1. Transcription: `python evaluation_transcription.py --all`
+2. Diarization: `python evaluate_diarization.py --predicted data\diarized\OSCE_0001.json --gold <gold file> --save`
+3. Extraction + matching (needs `annotation.py` gold files): `python evaluate_extraction.py --split dev`,
+   `python evaluate_matching.py --split dev`
+4. Instructor agreement: `python evaluate_grading.py template` creates
+   `data\gold\instructor_scores.xlsx` (one row per recording: `id` = OSCE_xxxx, one column per criterion).
+   Fill it from the instructor's sheet, then `python evaluate_grading.py run`.
+   Use grades the instructor gave **without** seeing the AI output.
+5. Tune `--top-k` / `--min-similarity` (matching) and prompts on **dev** only; run `--split test` once at the end.
+
+## Partial credit
+
+`data/rubric/partial_credit.json` lists criteria worth one point per component. C11 and C13 are
+defined. **C17, C19 and C20 (2 points each) are still all-or-nothing** until their two components
+are agreed with the instructor and added, e.g. `"C17": ["<component 1>", "<component 2>"]`.
+After adding, re-run from `extract` (or at least from `match`) for the change to apply.
+
+## Important limits (say these in the demo)
+
+* Thresholds (`TOP_K=5`, `MIN_SIMILARITY=0.25`) and the embedding model are untuned starting values.
+* The grader's *confidence* is a heuristic (model self-rating lowered by verification problems), not a
+  calibrated probability.
+* The grader judges whether content was **covered**; factual accuracy is the instructor's call (C28),
+  though the grader is asked to mention possible inaccuracies under *Gaps*.
+* With a handful of recordings, kappa/ICC are unstable; report n with every number.
+
+## Privacy
+
+* Recordings, transcripts, grades and `.env` are excluded by `.gitignore`; keep originals in Box.
+* The original filename is never stored; only the anonymous ID.
+* The app has **no login** and listens on 127.0.0.1 only. Before it is ever put on a network:
+  authentication, HTTPS, access control, and institutional approval for storage and hosting.
+* `grounding.py` sends single medication/allergy terms (no transcript, no IDs) to the public NLM RxNav
+  API. 
+
+## Tests
+
+```bat
+python -m pytest tests -q
+```
+The tests use a synthetic, invented transcript and fake stand-ins for the embedding model and the
+LLM, so they run without WhisperX, Ollama or a GPU.

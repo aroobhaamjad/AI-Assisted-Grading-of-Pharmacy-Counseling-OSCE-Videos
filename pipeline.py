@@ -37,6 +37,7 @@ class Options:
     student: str | None = None            # e.g. "SPEAKER_01" if role detection is wrong
     llm_model: str | None = None          # Ollama model tag; None = the default in extraction.py
     extra: dict = field(default_factory=dict)
+    whisper_vocab: str | None = None      # "prompt" or "hotwords" (see transcription.py)
 
 
 def output_path(stage: str, anon_id: str) -> Path:
@@ -58,7 +59,7 @@ def _run_stage(stage: str, anon_id: str, opt: Options) -> None:
     # Imports are inside so that, e.g., the API starts even if whisperx is slow to import.
     if stage == "transcribe":
         from transcription import transcribe
-        transcribe(anon_id, opt.whisper_model)
+        transcribe(anon_id, opt.whisper_model, opt.whisper_vocab)
     elif stage == "diarize":
         from diarization import diarize
         diarize(anon_id, device="cpu", num_speakers=opt.num_speakers)
@@ -102,6 +103,7 @@ def main() -> None:
     p.add_argument("--ingest", help="path to a new recording to register first")
     p.add_argument("--from", dest="from_stage", choices=STAGES)
     p.add_argument("--whisper-model", default="small")
+    p.add_argument("--whisper-vocab", choices=["prompt", "hotwords"], default=None)
     p.add_argument("--num-speakers", type=int, default=2)
     p.add_argument("--student", default=None)
     p.add_argument("--llm-model", default=None)
@@ -109,7 +111,8 @@ def main() -> None:
     if bool(args.ingest) == bool(args.anon_id):
         p.error("give a recording id, or --ingest <file>")
     anon_id = ingest(args.ingest)["anon_id"] if args.ingest else args.anon_id
-    opt = Options(args.whisper_model, args.num_speakers, args.student, args.llm_model)
+    opt = Options(args.whisper_model, args.num_speakers, args.student, args.llm_model,
+                  whisper_vocab=args.whisper_vocab)
     ran = run_pipeline(anon_id, args.from_stage, opt, on_stage=lambda s: print(f"--- {anon_id}: {s}"))
     print(f"{anon_id}: done ({', '.join(ran) if ran else 'nothing to do, all outputs exist'})")
 

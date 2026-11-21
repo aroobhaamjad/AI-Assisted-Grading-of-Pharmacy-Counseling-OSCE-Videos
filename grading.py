@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -60,9 +61,10 @@ from partial_credit import load_partial_credit
 RESULTS_DIR = STORAGE / "results"
 MATCHES_DIR = STORAGE / "semantic_matches"
 RESULTS_VERSION = "2.0"
-GRADER_PROMPT_VERSION = "g2"     # bump when you edit the prompt, so results stay traceable
+GRADER_PROMPT_VERSION = "g3"     # bump when you edit the prompt, so results stay traceable
 CONFIDENCE_LEVELS = ("low", "medium", "high")
 CONTEXT_TURNS = 1                # lines of context shown before/after each candidate
+GRADER_MAX_OUTPUT_TOKENS = 1200  # a grading answer is ~100-300 tokens; a looping model fails fast
 
 
 # ===========================================================================
@@ -80,11 +82,12 @@ Rules:
 6. "supporting_turns": the numbers (in square brackets) of the STUDENT lines that satisfy the criterion. Empty list if the criterion was not performed.
 7. "quote": a short phrase copied EXACTLY from one of the supporting lines. Empty string if none.
 8. The transcript comes from speech recognition and contains errors, especially in drug names and similar-sounding words: judge the intended meaning.
-9. Do not try to verify medical facts from your own knowledge; if something the student said looks possibly incorrect or may be a transcription error, mention it in "evidence_gaps" so the instructor checks it.
-10. "justification": one or two sentences explaining the score, referring to the turn numbers.
-11. "feedback": one or two sentences addressed to the student: what was done well, or what was missing and how to improve.
-12. "evidence_gaps": what is missing, unclear or uncertain (for example a component not covered, unclear wording, a possible transcription error). Empty string if nothing.
-13. "confidence": "high" if the evidence is clear, "medium" if partly clear, "low" if you are unsure.
+9. If the medication for this station is given with its official brand and generic names, use them to recognise the drug even when speech recognition misspelled it (for example "True Lance" for Trulance). A misspelling caused by speech recognition is not the student's mistake.
+10. Do not try to verify medical facts from your own knowledge; if something the student said looks possibly incorrect or may be a transcription error, mention it in "evidence_gaps" so the instructor checks it.
+11. "justification": one or two sentences explaining the score, referring to the turn numbers.
+12. "feedback": one or two sentences addressed to the student: what was done well, or what was missing and how to improve.
+13. "evidence_gaps": what is missing, unclear or uncertain (for example a component not covered, unclear wording, a possible transcription error). Empty string if nothing.
+14. "confidence": "high" if the evidence is clear, "medium" if partly clear, "low" if you are unsure.
 
 Respond with JSON only."""
 
@@ -120,8 +123,16 @@ def build_excerpt(turns: list[dict], roles: dict[str, str], candidate_turns: lis
     return "\n".join(lines), sorted(shown)
 
 
-def medication_context(extraction: dict | None) -> str:
-    """Target medication names + RxNorm ingredient, if extraction ran. Context only, not evidence."""
+def medication_context(extraction: dict | None, anon_id: str | None = None) -> str:
+    """Station medication (entered by the instructor, with RxNorm brand/generic names) and the target
+    medication names as heard by speech recognition. Context only, never evidence."""
+    from station_meds import describe
+    station = describe(anon_id)
+    heard = _heard_medications(extraction)
+    return "\n".join(x for x in (station, heard) if x)
+
+
+def _heard_medications(extraction: dict | None) -> str:
     if not extraction:
         return ""
     seen, parts = set(), []
@@ -188,15 +199,42 @@ def _lower(level: str, steps: int = 1) -> str:
     return CONFIDENCE_LEVELS[max(0, i - steps)]
 
 
+APPROX_MIN_SCORE = 85.0     # token-set similarity (0-100) needed for a near-verbatim quote
+APPROX_MIN_MARGIN = 5.0     # ...and how far it must beat the next-best sentence (avoids the wrong sentence)
+_SENTENCE = re.compile(r"(?<=[.?!])\s+")
+
+
+def approx_locate(quote: str, turns: list[dict], lines: list[int]) -> tuple[int, str] | None:
+    """The model sometimes paraphrases a little ("You need to take it by mouth" for "you're going to
+    take it by mouth"). Find the ONE sentence in `lines` that clearly matches the quote and return
+    (line, that exact sentence). Returns None when no sentence is close enough, or when two
+    different sentences are about equally close (then we cannot tell which one the model meant)."""
+    from rapidfuzz import fuzz, utils
+    scored = []
+    for i in lines:
+        for sent in _SENTENCE.split(turns[i]["text"].strip()):
+            if sent.strip():
+                scored.append((fuzz.token_set_ratio(quote, sent, processor=utils.default_process), i, sent.strip()))
+    if not scored:
+        return None
+    scored.sort(key=lambda x: -x[0])
+    best = scored[0]
+    second = next((x[0] for x in scored[1:] if x[2].lower() != best[2].lower()), 0.0)
+    if best[0] >= APPROX_MIN_SCORE and best[0] - second >= APPROX_MIN_MARGIN:
+        return best[1], best[2]
+    return None
+
+
 def repair_component_turns(raw_comps, turns: list[dict], roles: dict[str, str],
-                           shown: list[int]) -> tuple[list, int]:
+                           shown: list[int]) -> tuple[list, int, int]:
     """Small models often quote the right words but give the wrong line number. If a component's
     quote is not in the line it cites but IS word-for-word in a student line the model was shown,
     point it at that line (the nearest one). The quote itself is still verified afterwards."""
     if not isinstance(raw_comps, list):
-        return raw_comps, 0
+        return raw_comps, 0, 0
     student_shown = [i for i in shown if roles.get(turns[i]["speaker"]) == "student"]
     out, repaired = [], 0
+    approx = 0
     for comp in raw_comps:
         if isinstance(comp, dict):
             quote, turn = str(comp.get("quote", "")).strip(), comp.get("turn")
@@ -207,8 +245,13 @@ def repair_component_turns(raw_comps, turns: list[dict], roles: dict[str, str],
                     ref = turn if isinstance(turn, int) else hits[0]
                     comp = {**comp, "turn": min(hits, key=lambda i: abs(i - ref))}
                     repaired += 1
+                else:
+                    found = approx_locate(quote, turns, student_shown)
+                    if found:
+                        comp = {**comp, "turn": found[0], "quote": found[1], "approximate_of": quote}
+                        approx += 1
         out.append(comp)
-    return out, repaired
+    return out, repaired, approx
 
 
 def verify(raw: dict, crit: dict, components: list[str] | None, turns: list[dict],
@@ -235,6 +278,12 @@ def verify(raw: dict, crit: dict, components: list[str] | None, turns: list[dict
 
     quote = str(raw.get("quote", "")).strip()
     quote_ok = bool(quote) and any(text_in_turn(quote, turns[i]["text"]) for i in valid)
+    if valid and quote and not quote_ok:
+        found = approx_locate(quote, turns, valid)
+        if found:
+            quote, quote_ok = found[1], True
+            flags.append("quote_matched_approximately")
+            reasons.append("the quote was not word-for-word; it was matched to the closest student sentence")
     if valid and not quote_ok:
         flags.append("quote_not_verbatim")
         reasons.append("the quote is not word-for-word in the cited lines")
@@ -247,9 +296,12 @@ def verify(raw: dict, crit: dict, components: list[str] | None, turns: list[dict
     comps_out = None
     if components:
         dropped: list = []
-        raw_comps, repaired = repair_component_turns(raw.get("components"), turns, roles, shown)
+        raw_comps, repaired, approx = repair_component_turns(raw.get("components"), turns, roles, shown)
         if repaired:
             flags.append("component_turn_repaired")
+        if approx:
+            flags.append("quote_matched_approximately")
+            reasons.append("a quote was not word-for-word; it was matched to the closest student sentence")
         kept = validate_components({"components": raw_comps}, crit["criterion_id"],
                                    turns, roles, components, dropped)
         for c in kept:
@@ -287,7 +339,8 @@ def verify(raw: dict, crit: dict, components: list[str] | None, turns: list[dict
 
     model_conf = raw.get("confidence") if raw.get("confidence") in CONFIDENCE_LEVELS else "low"
     conf = model_conf
-    for f in ("invalid_turns_dropped", "quote_not_verbatim", "components_dropped", "points_adjusted"):
+    for f in ("invalid_turns_dropped", "quote_not_verbatim", "components_dropped", "points_adjusted",
+              "quote_matched_approximately"):
         if f in flags:
             conf = _lower(conf)
     if "unsupported_score" in flags or "points_missing" in flags:
@@ -324,6 +377,20 @@ def verify(raw: dict, crit: dict, components: list[str] | None, turns: list[dict
     }
 
 
+def grader_failed(crit: dict, components: list[str] | None, error: str) -> dict:
+    """The model gave no usable answer (cut off / invalid JSON). Score 0 and send to review."""
+    return {
+        "suggested_points": 0, "points_basis": "grader-failed",
+        "components": [{"name": n, "met": False, "turn": None, "start": None, "quote": None}
+                       for n in components] if components else None,
+        "evidence": [], "first_evidence_start": None, "model_points": None, "model_confidence": None,
+        "confidence": "low", "confidence_reasons": [f"the grader gave no usable answer ({error[:80]})"],
+        "needs_review": True, "flags": ["grader_failed"], "rejected_claims": [],
+        "justification": "The grader did not return a usable answer for this criterion.",
+        "feedback": "", "evidence_gaps": "Not graded automatically; please score this criterion.",
+    }
+
+
 def not_observed(crit: dict, components: list[str] | None, extraction_found: bool | None) -> dict:
     """No candidate evidence at all: no LLM call needed."""
     flags, reasons, conf = [], [], "medium"
@@ -348,10 +415,95 @@ def not_observed(crit: dict, components: list[str] | None, extraction_found: boo
 # ===========================================================================
 # 3. The stage itself
 # ===========================================================================
+# ===========================================================================
+# 2b. Combined decision: grader + extraction step
+# ===========================================================================
+COMBINE_WITH_EXTRACTION = True    # default for pipeline/API: chosen by model selection (agreement 64.2% -> 76.5%)
+_BAD_EXTRACTION_FLAGS = {"evidence_not_from_student", "quote_not_verbatim"}
+
+
+def combine_with_extraction(result: dict, extraction: dict | None, turns: list[dict]) -> dict:
+    """Where the grader gave 0 but the extraction step (Step 4) found the criterion with a verified
+    STUDENT quote, give the points from that evidence and flag the criterion for review.
+    Partial-credit criteria: a component counts when the grader OR the extraction step verified it.
+    Criteria the grader already scored are kept. Returns a new result; nothing is called."""
+    import copy
+    out = copy.deepcopy(result)
+    if not extraction or (extraction.get("source") or {}).get("transcript_sha256") != \
+            (result.get("source") or {}).get("transcript_sha256"):
+        out.setdefault("warnings", []).append("combine: no matching extraction file, scores unchanged")
+        out.setdefault("run", {})["combined_with_extraction"] = False
+        return out
+    roles = result.get("roles") or extraction.get("roles") or {}
+    by_cid: dict[str, list[dict]] = {}
+    for b in extraction.get("behaviours", []):
+        if not set(b.get("flags", [])) & _BAD_EXTRACTION_FLAGS:
+            by_cid.setdefault(b["criterion_id"], []).append(b)
+
+    def evidence_from(b: dict) -> list[dict]:
+        ev = []
+        for i in b.get("turn_ids", []):
+            if 0 <= i < len(turns) and roles.get(turns[i]["speaker"]) == "student":
+                q = b.get("quote") if text_in_turn(b.get("quote", ""), turns[i]["text"]) else None
+                ev.append({"turn": i, "start": turns[i]["start"], "start_ts": fmt_ts(turns[i]["start"]),
+                           "speaker_role": "student", "text": turns[i]["text"], "quote": q,
+                           "source": "extraction"})
+        return ev
+
+    changed = 0
+    for c in out.get("criteria", []):
+        if c.get("instructor_only") or c.get("suggested_points") is None:
+            continue
+        behs = by_cid.get(c["criterion_id"], [])
+        if not behs:
+            continue
+        before = c["suggested_points"]
+        if c.get("components"):                                   # partial credit: union of components
+            ext_met = {}
+            for b in behs:
+                for comp in b.get("components") or []:
+                    ext_met.setdefault(comp["name"], comp)
+            for comp in c["components"]:
+                if not comp["met"] and comp["name"] in ext_met:
+                    e = ext_met[comp["name"]]
+                    comp.update(met=True, turn=e["turn"], start=turns[e["turn"]]["start"],
+                                quote=e["quote"], source="extraction")
+            new = min(sum(1 for comp in c["components"] if comp["met"]), c["max_points"])
+        elif before == 0:
+            new = c["max_points"]
+        else:
+            new = before
+        if new > before:
+            ev = [e for b in behs for e in evidence_from(b)]
+            if not ev:
+                continue
+            seen = {e["turn"] for e in c.get("evidence", [])}
+            c["evidence"] = c.get("evidence", []) + [e for e in ev if e["turn"] not in seen]
+            c["evidence"].sort(key=lambda e: e["start"])
+            c["first_evidence_start"] = c["evidence"][0]["start"]
+            c["suggested_points"] = new
+            c["points_basis"] = "combined"
+            c.setdefault("flags", []).append("points_from_extraction")
+            c["needs_review"] = True
+            c["confidence"] = "low"
+            c.setdefault("confidence_reasons", []).append(
+                f"the grader gave {before}; the extraction step found verified student evidence, so "
+                f"{new} point(s) were given. Please check")
+            changed += 1
+    t = out.setdefault("totals", {})
+    scored = [c for c in out.get("criteria", []) if not c.get("instructor_only")]
+    t["suggested"] = sum(c.get("suggested_points") or 0 for c in scored)
+    t["criteria_with_evidence"] = sum(1 for c in scored if c.get("evidence"))
+    t["criteria_needing_review"] = sum(1 for c in out.get("criteria", []) if c.get("needs_review"))
+    out.setdefault("run", {})["combined_with_extraction"] = True
+    out["run"]["combined_changes"] = changed
+    return out
+
+
 def grade(anon_id: str, model: str = DEFAULT_MODEL, base_url: str = DEFAULT_BASE_URL,
           num_ctx: int = DEFAULT_NUM_CTX, seed: int = DEFAULT_SEED,
           only: set[str] | None = None, update_db: bool = True, llm=None,
-          out_dir: Path | None = None) -> Path:
+          out_dir: Path | None = None, combine: bool | None = None) -> Path:
     """`llm(messages, schema) -> (json, usage)` can be injected for tests.
     `out_dir` writes the result somewhere other than data/results (used by model_selection.py)."""
     if update_db:
@@ -384,7 +536,7 @@ def grade(anon_id: str, model: str = DEFAULT_MODEL, base_url: str = DEFAULT_BASE
 
         rubric = load_rubric()
         partial = load_partial_credit(rubric)
-        med_ctx = medication_context(extraction)
+        med_ctx = medication_context(extraction, anon_id)
         cands = {c["criterion_id"]: c["candidates"] for c in matches["criteria"]}
 
         if llm is None:
@@ -392,7 +544,7 @@ def grade(anon_id: str, model: str = DEFAULT_MODEL, base_url: str = DEFAULT_BASE
 
             def llm(messages, schema):
                 return call_ollama(messages, schema, model=model, base_url=base_url,
-                                   num_ctx=num_ctx, seed=seed)
+                                   num_ctx=num_ctx, seed=seed, max_output_tokens=GRADER_MAX_OUTPUT_TOKENS)
 
         # Re-grading only some criteria (--criteria) keeps the other criteria from the previous
         # result for the SAME transcript, so a quick fix does not cost a 50-minute full run.
@@ -405,6 +557,7 @@ def grade(anon_id: str, model: str = DEFAULT_MODEL, base_url: str = DEFAULT_BASE
                 prev_by_id = {c["criterion_id"]: c for c in prev.get("criteria", [])}
 
         criteria_out, usage, calls, graded_now = [], [], 0, 0
+        failed_calls: list[dict] = []
         suggested_total = max_scorable = max_total = 0
         to_grade = [c for c in rubric["criteria"] if c["criterion_id"] not in EXCLUDED_CRITERIA
                     and (not only or c["criterion_id"] in only)]
@@ -436,10 +589,15 @@ def grade(anon_id: str, model: str = DEFAULT_MODEL, base_url: str = DEFAULT_BASE
                 res = not_observed(crit, comps, ext_found)
             else:
                 excerpt, shown = build_excerpt(turns, roles, cand_turns)
-                raw, use = llm(build_messages(crit, comps, excerpt, med_ctx), grader_schema(crit, comps))
                 calls += 1
-                usage.append({"criterion_id": cid, **(use or {})})
-                res = verify(raw, crit, comps, turns, roles, shown, ext_found, role_confident)
+                try:
+                    raw, use = llm(build_messages(crit, comps, excerpt, med_ctx), grader_schema(crit, comps))
+                except RuntimeError as exc:          # cut-off or invalid JSON: lose this criterion, not the recording
+                    failed_calls.append({"criterion_id": cid, "error": str(exc)[:200]})
+                    res = grader_failed(crit, comps, str(exc))
+                else:
+                    usage.append({"criterion_id": cid, **(use or {})})
+                    res = verify(raw, crit, comps, turns, roles, shown, ext_found, role_confident)
             res["candidates_considered"] = len(cand_turns)
             res["seconds"] = round(time.perf_counter() - t0, 1)
             res["prompt_version"], res["model"] = GRADER_PROMPT_VERSION, model
@@ -490,8 +648,14 @@ def grade(anon_id: str, model: str = DEFAULT_MODEL, base_url: str = DEFAULT_BASE
                                     if e.get("flags") or (e.get("normalized") or {}).get("needs_review")],
             "warnings": warnings,
         }
+        if failed_calls:
+            result["run"]["failed_calls"] = failed_calls
+            warnings.append(f"The grader gave no usable answer for {len(failed_calls)} criteria "
+                            f"({', '.join(f['criterion_id'] for f in failed_calls)}); they are scored 0 and flagged.")
         if only:
             result["run"]["regraded_criteria"] = sorted(only)
+        if COMBINE_WITH_EXTRACTION if combine is None else combine:
+            result = combine_with_extraction(result, extraction, turns)
         write_json(out_path, result)
         if update_db:
             update_status(anon_id, GRADED)
@@ -509,13 +673,31 @@ def grade(anon_id: str, model: str = DEFAULT_MODEL, base_url: str = DEFAULT_BASE
         raise
 
 
+def combine_existing(anon_id: str, in_dir: Path | None = None, out_dir: Path | None = None) -> Path:
+    """Apply the combined decision to an already graded result (no LLM calls)."""
+    src = Path(in_dir or RESULTS_DIR) / f"{anon_id}.json"
+    if not src.exists():
+        raise FileNotFoundError(f"Missing {src}. Grade {anon_id} first.")
+    res = read_json(src)
+    if (res.get("run") or {}).get("combined_with_extraction"):
+        print(f"{anon_id}: already combined")
+    e_path = common.ENTITIES_DIR / f"{anon_id}.json"
+    ext = read_json(e_path) if e_path.exists() else None
+    out = combine_with_extraction(res, ext, load_diarized(anon_id)["turns"])
+    dst = Path(out_dir or in_dir or RESULTS_DIR) / f"{anon_id}.json"
+    write_json(dst, out)
+    print(f"{anon_id}: combined: {out['run'].get('combined_changes', 0)} criteria raised, "
+          f"suggested {out['totals']['suggested']}/{out['totals'].get('max_ai_scorable')} -> {dst}")
+    return dst
+
+
 def dry_run(anon_id: str, only: set[str] | None) -> None:
     turns = load_diarized(anon_id)["turns"]
     matches = read_json(MATCHES_DIR / f"{anon_id}.json")
     rubric = load_rubric()
     partial = load_partial_credit(rubric)
     e_path = common.ENTITIES_DIR / f"{anon_id}.json"
-    med_ctx = medication_context(read_json(e_path) if e_path.exists() else None)
+    med_ctx = medication_context(read_json(e_path) if e_path.exists() else None, anon_id)
     by_id = {c["criterion_id"]: c for c in rubric["criteria"]}
     for c in matches["criteria"]:
         cid = c["criterion_id"]
@@ -541,6 +723,10 @@ def main() -> None:
     p.add_argument("--seed", type=int, default=DEFAULT_SEED)
     p.add_argument("--criteria", default=None, help="comma-separated subset, e.g. C05,C16")
     p.add_argument("--dry-run", action="store_true", help="print the prompts and exit")
+    p.add_argument("--combine", action="store_true",
+                   help="also give points the extraction step found with verified student evidence (flagged)")
+    p.add_argument("--combine-existing", action="store_true",
+                   help="apply --combine to the EXISTING data/results file (no grading, takes seconds)")
     args = p.parse_args()
     if args.all == bool(args.anon_id):
         p.error("give one recording id, or --all")
@@ -550,7 +736,11 @@ def main() -> None:
         if args.dry_run:
             dry_run(rid, only)
         else:
-            grade(rid, args.model, args.base_url, args.num_ctx, args.seed, only)
+            if args.combine_existing:
+                combine_existing(rid)
+            else:
+                grade(rid, args.model, args.base_url, args.num_ctx, args.seed, only,
+                      combine=True if args.combine else None)
 
 
 if __name__ == "__main__":

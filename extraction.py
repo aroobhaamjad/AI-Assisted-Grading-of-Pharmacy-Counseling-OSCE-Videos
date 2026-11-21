@@ -223,7 +223,7 @@ def check_ollama(base_url: str, model: str) -> None:
 
 
 def call_ollama(messages: list[dict], schema: dict, *, model: str, base_url: str,
-                num_ctx: int, seed: int) -> tuple[dict, dict]:
+                num_ctx: int, seed: int, max_output_tokens: int = MAX_OUTPUT_TOKENS) -> tuple[dict, dict]:
     """One chat request with schema-constrained output. Returns (parsed_json, usage)."""
     needed = estimate_tokens(messages) + 1500           # 1500 = room for the answer
     if needed > num_ctx:
@@ -235,7 +235,7 @@ def call_ollama(messages: list[dict], schema: dict, *, model: str, base_url: str
     payload = {
         "model": model, "messages": messages, "stream": False, "format": schema,
         "options": {"temperature": 0, "seed": seed, "num_ctx": num_ctx,
-                    "num_predict": MAX_OUTPUT_TOKENS},
+                    "num_predict": max_output_tokens},
     }
     resp = requests.post(f"{base_url}/api/chat", json=payload, timeout=REQUEST_TIMEOUT_SEC)
     resp.raise_for_status()

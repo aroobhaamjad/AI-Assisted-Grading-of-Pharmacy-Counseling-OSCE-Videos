@@ -1,7 +1,7 @@
 {
   "rubric_id": "RUB-001",
   "title": "TCOP Counseling Rubric SBAN 571 with PFCC Concepts",
-  "total_points": 50,
+  "total_points": 34,
   "criteria": [
         {
             "criterion_id": "C01",
@@ -77,7 +77,7 @@
         },
         {
             "criterion_id": "C13",
-            "name": "Dosage-instruction assessment",
+            "name": "Dosage assessment",
             "description": "Student engages the patient/caregiver in a discussion of the accurate dosage, dosage form, AND route of administration of the medication. Ex. Spray twice in each nostril as needed for congestion.",
             "max_score": 3
         },

@@ -11,6 +11,7 @@ Endpoints (architecture document, section 7.1, plus what the review UI needs):
     GET  /api/videos                        all recordings, status, stage outputs, review state
     POST /api/videos                        upload + register a recording (multipart "file")
     GET  /api/videos/{id}                   one recording
+    PUT  /api/videos/{id}/medications       set the station medication(s); looked up in RxNorm
     POST /api/videos/{id}/process           queue the pipeline (missing stages, or from a stage)
     GET  /api/videos/{id}/transcript        diarized transcript with student/patient roles
     GET  /api/videos/{id}/audio             the working WAV (supports seeking)
@@ -38,7 +39,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
@@ -50,6 +51,7 @@ from ingestion import (
     get_recording, ingest, list_recordings, update_status,
 )
 from pipeline import STAGES, Options, output_path, run_pipeline, stage_state
+from station_meds import load_station, set_station_medications
 
 AUDIO_DIR = STORAGE / "audio"
 RESULTS_DIR = STORAGE / "results"
@@ -113,6 +115,11 @@ class ProcessIn(BaseModel):
     num_speakers: int | None = 2
     student: str | None = None
     llm_model: str | None = None
+    whisper_vocab: Literal["prompt", "hotwords"] | None = None
+
+
+class MedicationsIn(BaseModel):
+    medications: str = Field(default="", max_length=300, description='e.g. "Viberzi" or "Trulance, plecanatide"')
 
 
 # ===========================================================================
@@ -133,7 +140,8 @@ def _worker() -> None:
         anon_id, req = _queue.get()
         _set_job(anon_id, state="running", stage=None, started_at=now(), error=None)
         try:
-            opt = Options(req.whisper_model, req.num_speakers, req.student, req.llm_model)
+            opt = Options(req.whisper_model, req.num_speakers, req.student, req.llm_model,
+                          whisper_vocab=req.whisper_vocab)
             ran = run_pipeline(anon_id, req.from_stage, opt,
                                on_stage=lambda s: _set_job(anon_id, stage=s))
             _set_job(anon_id, state="done", stage=None, finished_at=now(), ran=ran)
@@ -167,6 +175,15 @@ def _latest_review(anon_id: str) -> dict | None:
     return {**json.loads(row["payload"]), "version": row["version"], "saved_at": row["created_at"]}
 
 
+def _station_summary(anon_id: str) -> dict | None:
+    st = load_station(anon_id)
+    if not st:
+        return None
+    return {"entered": st.get("entered", []), "looked_up": st.get("looked_up", False), "note": st.get("note"),
+            "medications": [{k: m.get(k) for k in ("entered", "brand", "generic", "needs_review", "note")}
+                            for m in st.get("medications", [])]}
+
+
 def _summary(rec: dict) -> dict:
     anon_id = rec["anon_id"]
     review = _latest_review(anon_id)
@@ -180,6 +197,7 @@ def _summary(rec: dict) -> dict:
         **rec,
         "stages": stage_state(anon_id),
         "ai_totals": totals,
+        "station": _station_summary(anon_id),
         "review": None if review is None else {
             "status": review["status"], "final_total": review["final_total"],
             "reviewer": review["reviewer"], "saved_at": review["saved_at"]},
@@ -214,7 +232,7 @@ def videos():
 
 
 @app.post("/api/videos", status_code=201)
-async def upload(file: UploadFile = File(...)):
+async def upload(file: UploadFile = File(...), medications: str = Form("")):
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in ALLOWED_EXTENSIONS:
         raise HTTPException(400, f"Unsupported file type '{suffix}'. Allowed: {sorted(ALLOWED_EXTENSIONS)}")
@@ -234,6 +252,8 @@ async def upload(file: UploadFile = File(...)):
             raise HTTPException(400, f"Rejected: {exc}")
         except RuntimeError as exc:                          # e.g. ffprobe not installed
             raise HTTPException(500, str(exc))
+        if medications.strip():
+            set_station_medications(rec["anon_id"], medications)
         return _summary(rec)
     finally:
         tmp.unlink(missing_ok=True)
@@ -242,6 +262,15 @@ async def upload(file: UploadFile = File(...)):
 @app.get("/api/videos/{anon_id}")
 def video(anon_id: str):
     return _summary(_require(anon_id))
+
+
+@app.put("/api/videos/{anon_id}/medications")
+def set_medications(anon_id: str, body: MedicationsIn):
+    """Set (or clear) the station medication(s). Re-run transcription (with a vocabulary option)
+    and grading for the change to affect results."""
+    _require(anon_id)
+    set_station_medications(anon_id, body.medications)
+    return _station_summary(anon_id)
 
 
 @app.post("/api/videos/{anon_id}/process", status_code=202)

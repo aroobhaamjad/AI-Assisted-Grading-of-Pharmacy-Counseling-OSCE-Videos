@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, fmtDuration } from "../api.js";
+import { api, fmtDuration, stationText } from "../api.js";
 
 const STAGES = [
   ["transcribe", "Transcribe"],
@@ -40,7 +40,49 @@ function StageDots({ stages, job }) {
   );
 }
 
+function StationCell({ rec, onSaved }) {
+  const [editing, setEditing] = useState(false);
+  const [value, setValue] = useState("");
+  const [busy, setBusy] = useState(false);
+  const text = stationText(rec.station);
+  const flagged = rec.station?.medications?.some((m) => m.needs_review || m.note);
+
+  const save = async () => {
+    setBusy(true);
+    try {
+      await api.setMedications(rec.anon_id, value);
+      setEditing(false);
+      onSaved();
+    } catch (e) {
+      alert(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (editing) {
+    return (
+      <div className="station-edit">
+        <input id={`meds-${rec.anon_id}`} className="input" value={value} autoFocus placeholder="e.g. Viberzi"
+          onChange={(e) => setValue(e.target.value)} onKeyDown={(e) => e.key === "Enter" && save()} />
+        <button className="btn secondary" disabled={busy} onClick={save}>Save</button>
+        <button className="link small" onClick={() => setEditing(false)}>Cancel</button>
+      </div>
+    );
+  }
+  return (
+    <div className="station">
+      {text ? <span title={rec.station?.note || ""}>{text}</span> : <span className="muted">–</span>}
+      {flagged && <span className="badge warn" title="Not found exactly in RxNorm, or not looked up yet">check</span>}
+      <button className="link small" onClick={() => { setValue((rec.station?.entered || []).join(", ")); setEditing(true); }}>
+        {text ? "Edit" : "Add"}
+      </button>
+    </div>
+  );
+}
+
 function Upload({ onDone }) {
+  const [meds, setMeds] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
   const [drag, setDrag] = useState(false);
@@ -51,8 +93,10 @@ function Upload({ onDone }) {
     setBusy(true);
     setMsg(null);
     try {
-      const rec = await api.upload(file);
-      setMsg({ ok: true, text: `Registered as ${rec.anon_id}. The original file name was not stored.` });
+      const rec = await api.upload(file, meds);
+      const st = stationText(rec.station);
+      setMsg({ ok: true, text: `Registered as ${rec.anon_id}${st ? ` · station medication: ${st}` : ""}. The original file name was not stored.` });
+      setMeds("");
       onDone();
     } catch (e) {
       setMsg({ ok: false, text: e.message });
@@ -69,10 +113,15 @@ function Upload({ onDone }) {
       onDragLeave={() => setDrag(false)}
       onDrop={(e) => { e.preventDefault(); setDrag(false); send(e.dataTransfer.files[0]); }}
     >
-      <div>
+      <div className="upload-text">
         <strong>Add an approved recording</strong>
-        <div className="muted small">.mp4, .mov, .mp3, .wav or .m4a. Drag a file here or</div>
+        <div className="muted small">.mp4, .mov, .mp3, .wav or .m4a. Drag a file here or choose one.</div>
       </div>
+      <label className="upload-meds">
+        <span className="label">Medication(s) for this station</span>
+        <input id="upload-meds" className="input" value={meds} placeholder="e.g. Viberzi" disabled={busy}
+          onChange={(e) => setMeds(e.target.value)} />
+      </label>
       <button className="btn" disabled={busy} onClick={() => input.current?.click()}>
         {busy ? "Uploading…" : "Choose file"}
       </button>
@@ -86,6 +135,13 @@ export default function Recordings() {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState(null);
   const [rerun, setRerun] = useState({});
+  const [vocab, setVocab] = useState(() => {
+    try { return localStorage.getItem("osce.vocab") || ""; } catch { return ""; }
+  });
+  const changeVocab = (v) => {
+    setVocab(v);
+    try { localStorage.setItem("osce.vocab", v); } catch { /* storage unavailable */ }
+  };
 
   const load = useCallback(() => {
     api.videos().then((r) => { setRows(r); setError(null); }).catch((e) => setError(e.message));
@@ -103,7 +159,9 @@ export default function Recordings() {
 
   const process = async (id) => {
     try {
-      await api.process(id, rerun[id] ? { from_stage: rerun[id] } : {});
+      const opts = rerun[id] ? { from_stage: rerun[id] } : {};
+      if (vocab) opts.whisper_vocab = vocab;
+      await api.process(id, opts);
       load();
     } catch (e) {
       alert(e.message);
@@ -134,6 +192,16 @@ export default function Recordings() {
 
       <Upload onDone={load} />
 
+      <div className="process-settings">
+        <label htmlFor="vocab-mode" className="small">Transcription: expect the station's drug names</label>
+        <select id="vocab-mode" className="select" value={vocab} onChange={(e) => changeVocab(e.target.value)}>
+          <option value="">Off</option>
+          <option value="prompt">On (prompt)</option>
+          <option value="hotwords">On (hotwords)</option>
+        </select>
+        <span className="muted small">Applies to Process. Choose the mode that wins in Model selection.</span>
+      </div>
+
       {error && <div className="notice bad">Could not reach the API: {error}. Is it running (uvicorn api:app)?</div>}
       {!rows && !error && <p className="muted">Loading…</p>}
       {rows && rows.length === 0 && <div className="empty">No recordings yet. Add one above.</div>}
@@ -145,6 +213,7 @@ export default function Recordings() {
               <tr>
                 <th>ID</th>
                 <th>Length</th>
+                <th>Station medication</th>
                 <th>Status</th>
                 <th>Pipeline</th>
                 <th className="right">AI score</th>
@@ -160,6 +229,7 @@ export default function Recordings() {
                   <tr key={r.anon_id}>
                     <td className="mono strong">{r.anon_id}</td>
                     <td>{fmtDuration(r.duration_sec)}</td>
+                    <td><StationCell rec={r} onSaved={load} /></td>
                     <td>
                       <StatusBadge rec={r} />
                       {(r.status === "failed" || r.job?.state === "failed") && (
