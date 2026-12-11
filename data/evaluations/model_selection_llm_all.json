@@ -1,0 +1,89 @@
+{
+  "component": "llm",
+  "split": "all",
+  "evaluated_at": "2026-11-21T00:50:41+00:00",
+  "ids": [
+    "OSCE_0001",
+    "OSCE_0002",
+    "OSCE_0005"
+  ],
+  "metric_note": "Agreement of each model's suggested criterion scores with blind instructor scores (C28 excluded). verification_issue_rate = share of criteria where the model's answer failed a check (unsupported score, quote not verbatim, invalid turns).",
+  "selection_rule": "highest Cohen's kappa, then exact agreement, then speed",
+  "candidates": [
+    {
+      "model": "qwen2.5:7b",
+      "ok": true,
+      "output_dir": "data\\model_selection\\llm\\qwen2.5_7b",
+      "failed_recordings": [],
+      "n_recordings": 3,
+      "n_items": 81,
+      "exact_agreement": 0.6049,
+      "kappa": 0.2153,
+      "icc_2_1": 0.2384,
+      "mean_abs_difference": 5.667,
+      "mean_signed_difference": -5.667,
+      "seconds_per_recording": 3286.9,
+      "verification_issue_rate": 0.1605,
+      "needs_review_rate": 0.4938
+    },
+    {
+      "model": "llama3.1:8b",
+      "ok": true,
+      "output_dir": "data\\model_selection\\llm\\llama3.1_8b",
+      "failed_recordings": [],
+      "n_recordings": 3,
+      "n_items": 81,
+      "exact_agreement": 0.642,
+      "kappa": 0.3376,
+      "icc_2_1": 0.4158,
+      "mean_abs_difference": 3.667,
+      "mean_signed_difference": -3.667,
+      "seconds_per_recording": 3021.7,
+      "verification_issue_rate": 0.037,
+      "needs_review_rate": 0.4691
+    },
+    {
+      "model": "medgemma1.5:4b",
+      "ok": true,
+      "output_dir": "data\\model_selection\\llm\\medgemma1.5_4b",
+      "failed_recordings": [],
+      "n_recordings": 3,
+      "n_items": 81,
+      "exact_agreement": 0.6173,
+      "kappa": 0.2828,
+      "icc_2_1": 0.2727,
+      "mean_abs_difference": 4.0,
+      "mean_signed_difference": -4.0,
+      "seconds_per_recording": 3374.5,
+      "verification_issue_rate": 0.5185,
+      "needs_review_rate": 0.6543
+    },
+    {
+      "model": "llama3.1:8b+combine",
+      "ok": true,
+      "output_dir": "data\\model_selection\\llm\\llama3.1_8b_combine",
+      "failed_recordings": [],
+      "n_recordings": 3,
+      "n_items": 81,
+      "exact_agreement": 0.7654,
+      "kappa": 0.4797,
+      "icc_2_1": 0.0682,
+      "mean_abs_difference": 3.667,
+      "mean_signed_difference": 1.0,
+      "seconds_per_recording": 3021.7,
+      "verification_issue_rate": 0.037,
+      "needs_review_rate": 0.4691
+    }
+  ],
+  "baseline": {
+    "model": "rule-based baseline (scoring.py)",
+    "n_recordings": 2,
+    "n_items": 54,
+    "exact_agreement": 0.7593,
+    "kappa": 0.5494,
+    "icc_2_1": 0.0,
+    "mean_abs_difference": 1.5,
+    "mean_signed_difference": 1.5
+  },
+  "suggested": "llama3.1:8b+combine"
+}

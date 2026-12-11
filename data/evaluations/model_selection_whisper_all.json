@@ -1,0 +1,62 @@
+{
+  "component": "whisper",
+  "split": "all",
+  "evaluated_at": "2026-11-19T00:28:07+00:00",
+  "ids": [
+    "OSCE_0001",
+    "OSCE_0002"
+  ],
+  "metric_note": "Corpus WER after normalization (lower is better); real_time_factor = processing seconds per second of audio on this computer.",
+  "selection_rule": "lowest WER, then highest medication recall, then speed",
+  "candidates": [
+    {
+      "model": "small",
+      "ok": true,
+      "n_recordings": 2,
+      "wer": 0.1199,
+      "wer_strict": 0.1601,
+      "medication_recall": 0.0,
+      "medication_f1": 0.0,
+      "dosage_f1": 1.0,
+      "seconds_per_recording": 141.6,
+      "real_time_factor": 0.42
+    },
+    {
+      "model": "medium",
+      "ok": true,
+      "n_recordings": 2,
+      "wer": 0.091,
+      "wer_strict": 0.1407,
+      "medication_recall": 0.0,
+      "medication_f1": 0.0,
+      "dosage_f1": 1.0,
+      "seconds_per_recording": 276.0,
+      "real_time_factor": 0.81
+    },
+    {
+      "model": "medium+prompt",
+      "ok": true,
+      "n_recordings": 2,
+      "wer": 0.1351,
+      "wer_strict": 0.1759,
+      "medication_recall": 0.25,
+      "medication_f1": 0.4,
+      "dosage_f1": 1.0,
+      "seconds_per_recording": 291.1,
+      "real_time_factor": 0.85
+    },
+    {
+      "model": "medium+hotwords",
+      "ok": true,
+      "n_recordings": 2,
+      "wer": 0.2345,
+      "wer_strict": 0.2708,
+      "medication_recall": 0.25,
+      "medication_f1": 0.4,
+      "dosage_f1": 1.0,
+      "seconds_per_recording": 253.4,
+      "real_time_factor": 0.73
+    }
+  ],
+  "suggested": "medium"
+}

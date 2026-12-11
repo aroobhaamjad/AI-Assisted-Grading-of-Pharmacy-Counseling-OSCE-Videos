@@ -1,0 +1,8 @@
+{
+  "id": "OSCE_0001",
+  "der": 0.1748,
+  "collar": 0.25,
+  "predicted_file": "data\\diarized\\OSCE_0001.json",
+  "gold_file": "data\\gold\\Gold_diarization_OSCE_0001.json",
+  "evaluated_at": "2026-12-11T07:20:45+00:00"
+}

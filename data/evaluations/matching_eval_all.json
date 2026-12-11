@@ -1,0 +1,698 @@
+{
+  "split": "all",
+  "evaluated_at": "2026-12-11T07:20:17+00:00",
+  "retrieved": {
+    "ids": [
+      "OSCE_0001",
+      "OSCE_0002",
+      "OSCE_0005"
+    ],
+    "micro": {
+      "gold_rows": 68,
+      "gold_rows_found": 63,
+      "predicted_turns": 451,
+      "predicted_turns_correct": 63,
+      "precision": 0.1397,
+      "recall": 0.9265,
+      "f1": 0.2428
+    },
+    "per_criterion": {
+      "C01": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "C02": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 15,
+        "predicted_turns_correct": 3,
+        "precision": 0.2,
+        "recall": 1.0,
+        "f1": 0.3333
+      },
+      "C03": {
+        "gold_rows": 2,
+        "gold_rows_found": 2,
+        "predicted_turns": 20,
+        "predicted_turns_correct": 2,
+        "precision": 0.1,
+        "recall": 1.0,
+        "f1": 0.1818
+      },
+      "C04": {
+        "gold_rows": 3,
+        "gold_rows_found": 2,
+        "predicted_turns": 10,
+        "predicted_turns_correct": 2,
+        "precision": 0.2,
+        "recall": 0.6667,
+        "f1": 0.3077
+      },
+      "C05": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 18,
+        "predicted_turns_correct": 3,
+        "precision": 0.1667,
+        "recall": 1.0,
+        "f1": 0.2857
+      },
+      "C06": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 20,
+        "predicted_turns_correct": 3,
+        "precision": 0.15,
+        "recall": 1.0,
+        "f1": 0.2609
+      },
+      "C07": {
+        "gold_rows": 1,
+        "gold_rows_found": 1,
+        "predicted_turns": 18,
+        "predicted_turns_correct": 1,
+        "precision": 0.0556,
+        "recall": 1.0,
+        "f1": 0.1053
+      },
+      "C08": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 19,
+        "predicted_turns_correct": 3,
+        "precision": 0.1579,
+        "recall": 1.0,
+        "f1": 0.2727
+      },
+      "C09": {
+        "gold_rows": 1,
+        "gold_rows_found": 1,
+        "predicted_turns": 18,
+        "predicted_turns_correct": 1,
+        "precision": 0.0556,
+        "recall": 1.0,
+        "f1": 0.1053
+      },
+      "C10": {
+        "gold_rows": 1,
+        "gold_rows_found": 1,
+        "predicted_turns": 6,
+        "predicted_turns_correct": 1,
+        "precision": 0.1667,
+        "recall": 1.0,
+        "f1": 0.2857
+      },
+      "C11": {
+        "gold_rows": 3,
+        "gold_rows_found": 2,
+        "predicted_turns": 18,
+        "predicted_turns_correct": 2,
+        "precision": 0.1111,
+        "recall": 0.6667,
+        "f1": 0.1905
+      },
+      "C12": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 18,
+        "predicted_turns_correct": 3,
+        "precision": 0.1667,
+        "recall": 1.0,
+        "f1": 0.2857
+      },
+      "C13": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 18,
+        "predicted_turns_correct": 3,
+        "precision": 0.1667,
+        "recall": 1.0,
+        "f1": 0.2857
+      },
+      "C14": {
+        "gold_rows": 2,
+        "gold_rows_found": 2,
+        "predicted_turns": 18,
+        "predicted_turns_correct": 2,
+        "precision": 0.1111,
+        "recall": 1.0,
+        "f1": 0.2
+      },
+      "C15": {
+        "gold_rows": 2,
+        "gold_rows_found": 2,
+        "predicted_turns": 18,
+        "predicted_turns_correct": 2,
+        "precision": 0.1111,
+        "recall": 1.0,
+        "f1": 0.2
+      },
+      "C16": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 19,
+        "predicted_turns_correct": 3,
+        "precision": 0.1579,
+        "recall": 1.0,
+        "f1": 0.2727
+      },
+      "C17": {
+        "gold_rows": 3,
+        "gold_rows_found": 2,
+        "predicted_turns": 19,
+        "predicted_turns_correct": 2,
+        "precision": 0.1053,
+        "recall": 0.6667,
+        "f1": 0.1818
+      },
+      "C18": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 21,
+        "predicted_turns_correct": 3,
+        "precision": 0.1429,
+        "recall": 1.0,
+        "f1": 0.25
+      },
+      "C19": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 19,
+        "predicted_turns_correct": 3,
+        "precision": 0.1579,
+        "recall": 1.0,
+        "f1": 0.2727
+      },
+      "C20": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 17,
+        "predicted_turns_correct": 3,
+        "precision": 0.1765,
+        "recall": 1.0,
+        "f1": 0.3
+      },
+      "C21": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 19,
+        "predicted_turns_correct": 3,
+        "precision": 0.1579,
+        "recall": 1.0,
+        "f1": 0.2727
+      },
+      "C22": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 18,
+        "predicted_turns_correct": 3,
+        "precision": 0.1667,
+        "recall": 1.0,
+        "f1": 0.2857
+      },
+      "C23": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 19,
+        "predicted_turns_correct": 3,
+        "precision": 0.1579,
+        "recall": 1.0,
+        "f1": 0.2727
+      },
+      "C24": {
+        "gold_rows": 2,
+        "gold_rows_found": 1,
+        "predicted_turns": 22,
+        "predicted_turns_correct": 1,
+        "precision": 0.0455,
+        "recall": 0.5,
+        "f1": 0.0833
+      },
+      "C25": {
+        "gold_rows": 1,
+        "gold_rows_found": 1,
+        "predicted_turns": 19,
+        "predicted_turns_correct": 1,
+        "precision": 0.0526,
+        "recall": 1.0,
+        "f1": 0.1
+      },
+      "C26": {
+        "gold_rows": 3,
+        "gold_rows_found": 2,
+        "predicted_turns": 10,
+        "predicted_turns_correct": 2,
+        "precision": 0.2,
+        "recall": 0.6667,
+        "f1": 0.3077
+      },
+      "C27": {
+        "gold_rows": 2,
+        "gold_rows_found": 2,
+        "predicted_turns": 12,
+        "predicted_turns_correct": 2,
+        "precision": 0.1667,
+        "recall": 1.0,
+        "f1": 0.2857
+      }
+    },
+    "recall_at_k": {
+      "1": 0.5147,
+      "3": 0.7206,
+      "5": 0.7794,
+      "10": 0.8824
+    },
+    "config": {
+      "embedding_models": [
+        "sentence-transformers/all-MiniLM-L6-v2"
+      ],
+      "top_k": [
+        5,
+        8
+      ],
+      "min_similarity": [
+        0.25
+      ]
+    }
+  },
+  "validated": {
+    "ids": [
+      "OSCE_0001",
+      "OSCE_0002",
+      "OSCE_0005"
+    ],
+    "micro": {
+      "gold_rows": 68,
+      "gold_rows_found": 54,
+      "predicted_turns": 117,
+      "predicted_turns_correct": 54,
+      "precision": 0.4615,
+      "recall": 0.7941,
+      "f1": 0.5838
+    },
+    "per_criterion": {
+      "C01": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "C02": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "C03": {
+        "gold_rows": 2,
+        "gold_rows_found": 2,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 2,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "C04": {
+        "gold_rows": 3,
+        "gold_rows_found": 1,
+        "predicted_turns": 1,
+        "predicted_turns_correct": 1,
+        "precision": 1.0,
+        "recall": 0.3333,
+        "f1": 0.5
+      },
+      "C05": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "C06": {
+        "gold_rows": 3,
+        "gold_rows_found": 2,
+        "predicted_turns": 2,
+        "predicted_turns_correct": 2,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8
+      },
+      "C07": {
+        "gold_rows": 1,
+        "gold_rows_found": 1,
+        "predicted_turns": 1,
+        "predicted_turns_correct": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "C08": {
+        "gold_rows": 3,
+        "gold_rows_found": 2,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 2,
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667
+      },
+      "C09": {
+        "gold_rows": 1,
+        "gold_rows_found": 1,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 1,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      "C10": {
+        "gold_rows": 1,
+        "gold_rows_found": 1,
+        "predicted_turns": 2,
+        "predicted_turns_correct": 1,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "C11": {
+        "gold_rows": 3,
+        "gold_rows_found": 2,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 2,
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667
+      },
+      "C12": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 7,
+        "predicted_turns_correct": 3,
+        "precision": 0.4286,
+        "recall": 1.0,
+        "f1": 0.6
+      },
+      "C13": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 6,
+        "predicted_turns_correct": 3,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "C14": {
+        "gold_rows": 2,
+        "gold_rows_found": 0,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "C15": {
+        "gold_rows": 2,
+        "gold_rows_found": 0,
+        "predicted_turns": 6,
+        "predicted_turns_correct": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "C16": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 6,
+        "predicted_turns_correct": 3,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "C17": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 11,
+        "predicted_turns_correct": 3,
+        "precision": 0.2727,
+        "recall": 1.0,
+        "f1": 0.4286
+      },
+      "C18": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 6,
+        "predicted_turns_correct": 3,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "C19": {
+        "gold_rows": 3,
+        "gold_rows_found": 1,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 1,
+        "precision": 0.3333,
+        "recall": 0.3333,
+        "f1": 0.3333
+      },
+      "C20": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 8,
+        "predicted_turns_correct": 3,
+        "precision": 0.375,
+        "recall": 1.0,
+        "f1": 0.5455
+      },
+      "C21": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 5,
+        "predicted_turns_correct": 3,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75
+      },
+      "C22": {
+        "gold_rows": 3,
+        "gold_rows_found": 3,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "C23": {
+        "gold_rows": 3,
+        "gold_rows_found": 2,
+        "predicted_turns": 12,
+        "predicted_turns_correct": 2,
+        "precision": 0.1667,
+        "recall": 0.6667,
+        "f1": 0.2667
+      },
+      "C24": {
+        "gold_rows": 2,
+        "gold_rows_found": 1,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 1,
+        "precision": 0.3333,
+        "recall": 0.5,
+        "f1": 0.4
+      },
+      "C25": {
+        "gold_rows": 1,
+        "gold_rows_found": 1,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 1,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      "C26": {
+        "gold_rows": 3,
+        "gold_rows_found": 2,
+        "predicted_turns": 3,
+        "predicted_turns_correct": 2,
+        "precision": 0.6667,
+        "recall": 0.6667,
+        "f1": 0.6667
+      },
+      "C27": {
+        "gold_rows": 2,
+        "gold_rows_found": 2,
+        "predicted_turns": 5,
+        "predicted_turns_correct": 2,
+        "precision": 0.4,
+        "recall": 1.0,
+        "f1": 0.5714
+      }
+    }
+  },
+  "missed_gold_rows": [
+    {
+      "id": "OSCE_0001",
+      "layer": "validated",
+      "criterion_id": "C15",
+      "gold_turns": [
+        26
+      ]
+    },
+    {
+      "id": "OSCE_0001",
+      "layer": "validated",
+      "criterion_id": "C14",
+      "gold_turns": [
+        32
+      ]
+    },
+    {
+      "id": "OSCE_0002",
+      "layer": "retrieved",
+      "criterion_id": "C11",
+      "gold_turns": [
+        8
+      ]
+    },
+    {
+      "id": "OSCE_0002",
+      "layer": "retrieved",
+      "criterion_id": "C24",
+      "gold_turns": [
+        26
+      ]
+    },
+    {
+      "id": "OSCE_0002",
+      "layer": "validated",
+      "criterion_id": "C08",
+      "gold_turns": [
+        12
+      ]
+    },
+    {
+      "id": "OSCE_0002",
+      "layer": "validated",
+      "criterion_id": "C23",
+      "gold_turns": [
+        14
+      ]
+    },
+    {
+      "id": "OSCE_0002",
+      "layer": "validated",
+      "criterion_id": "C04",
+      "gold_turns": [
+        6
+      ]
+    },
+    {
+      "id": "OSCE_0002",
+      "layer": "validated",
+      "criterion_id": "C11",
+      "gold_turns": [
+        8
+      ]
+    },
+    {
+      "id": "OSCE_0002",
+      "layer": "validated",
+      "criterion_id": "C24",
+      "gold_turns": [
+        26
+      ]
+    },
+    {
+      "id": "OSCE_0002",
+      "layer": "validated",
+      "criterion_id": "C19",
+      "gold_turns": [
+        21
+      ]
+    },
+    {
+      "id": "OSCE_0005",
+      "layer": "retrieved",
+      "criterion_id": "C26",
+      "gold_turns": [
+        25
+      ]
+    },
+    {
+      "id": "OSCE_0005",
+      "layer": "retrieved",
+      "criterion_id": "C17",
+      "gold_turns": [
+        17
+      ]
+    },
+    {
+      "id": "OSCE_0005",
+      "layer": "retrieved",
+      "criterion_id": "C04",
+      "gold_turns": [
+        2
+      ]
+    },
+    {
+      "id": "OSCE_0005",
+      "layer": "validated",
+      "criterion_id": "C26",
+      "gold_turns": [
+        25
+      ]
+    },
+    {
+      "id": "OSCE_0005",
+      "layer": "validated",
+      "criterion_id": "C15",
+      "gold_turns": [
+        13
+      ]
+    },
+    {
+      "id": "OSCE_0005",
+      "layer": "validated",
+      "criterion_id": "C06",
+      "gold_turns": [
+        6
+      ]
+    },
+    {
+      "id": "OSCE_0005",
+      "layer": "validated",
+      "criterion_id": "C14",
+      "gold_turns": [
+        19
+      ]
+    },
+    {
+      "id": "OSCE_0005",
+      "layer": "validated",
+      "criterion_id": "C04",
+      "gold_turns": [
+        2
+      ]
+    },
+    {
+      "id": "OSCE_0005",
+      "layer": "validated",
+      "criterion_id": "C19",
+      "gold_turns": [
+        13
+      ]
+    }
+  ]
+}

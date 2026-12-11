@@ -1,0 +1,56 @@
+{
+  "recordings": [
+    "OSCE_0001",
+    "OSCE_0002",
+    "OSCE_0003",
+    "OSCE_0004"
+  ],
+  "wer": {
+    "ref_words": 3843,
+    "substitutions": 167,
+    "deletions": 309,
+    "insertions": 64,
+    "wer": 0.1405152224824356
+  },
+  "wer_strict": {
+    "ref_words": 3971,
+    "substitutions": 255,
+    "deletions": 362,
+    "insertions": 78,
+    "wer": 0.17501888693024428
+  },
+  "entities": {
+    "medications": {
+      "gold_count": 21,
+      "hyp_count": 5,
+      "true_positives": 5,
+      "precision": 1.0,
+      "recall": 0.23809523809523808,
+      "f1": 0.3846153846153846
+    },
+    "dosages": {
+      "gold_count": 9,
+      "hyp_count": 8,
+      "true_positives": 7,
+      "precision": 0.875,
+      "recall": 0.7777777777777778,
+      "f1": 0.823529411764706
+    },
+    "frequencies": {
+      "gold_count": 20,
+      "hyp_count": 17,
+      "true_positives": 17,
+      "precision": 1.0,
+      "recall": 0.85,
+      "f1": 0.9189189189189189
+    },
+    "terms": {
+      "gold_count": 62,
+      "hyp_count": 59,
+      "true_positives": 59,
+      "precision": 1.0,
+      "recall": 0.9516129032258065,
+      "f1": 0.9752066115702479
+    }
+  }
+}

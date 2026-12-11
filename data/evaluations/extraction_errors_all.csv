@@ -1,0 +1,100 @@
+﻿id,layer,error,type,turn,gold,pred
+OSCE_0001,entity,BOUNDARY,MEDICATION,13,that in useful,in useful
+OSCE_0001,entity,BOUNDARY,SIDE_EFFECT,24,stomach bloating or tenderness,stomach bloating
+OSCE_0001,entity,FN,DOSE_FORM,6,tablet,
+OSCE_0001,entity,FN,INDICATION,11,IPF,
+OSCE_0001,entity,FN,DOSE,26,two tablets,
+OSCE_0001,entity,FP,MEDICATION,6,,tablet
+OSCE_0001,entity,FP,CONDITION,14,,blockage in your stomach or bowels
+OSCE_0001,entity,FP,CONDITION,14,,severe diarrhea
+OSCE_0001,entity,FP,CONDITION,14,,liver disease
+OSCE_0001,entity,FP,CONDITION,15,,bulk bowel syndrome with constipation
+OSCE_0001,entity,FP,CONDITION,15,,no diarrhea
+OSCE_0001,entity,FP,SIDE_EFFECT,20,,stomach pain
+OSCE_0001,entity,FP,SIDE_EFFECT,20,,cramps
+OSCE_0001,entity,FP,SIDE_EFFECT,20,,floating
+OSCE_0001,entity,FP,SIDE_EFFECT,20,,infrequent or difficult passage of your stool
+OSCE_0001,entity,FP,SIDE_EFFECT,24,,tenderness
+OSCE_0001,behaviour,FN,C01,2,"Eunice. I'm going to be your student pharmacist today. Before you get started, can you just say your full name and be of birth? Sure.",
+OSCE_0001,behaviour,FN,C04,2,"Eunice. I'm going to be your student pharmacist today. Before you get started, can you just say your full name and be of birth? Sure.",
+OSCE_0001,behaviour,FN,C11,6,"So yes, your doctor did prescribe True Lance",
+OSCE_0001,behaviour,FN,C23,22,"You need to take it once a day with or without food, it doesn't matter, okay? And you should also take it around the same time you take it every day. So for example, if you take it after breakfast for your first dose, make sure you take it after breakfast every day, okay?",
+OSCE_0001,behaviour,FN,C15,26,"And if you happen to miss a dose, don't ever double dose or don't ever take two tablets at once to make up for the missed one, just skip it and then just continue your regular dosing, okay?",
+OSCE_0001,behaviour,FN,C14,32,"And for us for refills, you don't have any, so you're gonna take it for a month and after that, if you need more refills, you're gonna follow up with your doctor.",
+OSCE_0001,behaviour,FN,C26,34,What questions do you have for me?,
+OSCE_0001,behaviour,FP,C04,3,,"My name's Gina Young, 31568."
+OSCE_0001,behaviour,FP,C03,4,,I'm picking up
+OSCE_0001,behaviour,FP,C09,20,,"Then it will relieve your stomach pain and cramps, floating and infrequent or difficult passage of your stool, okay?"
+OSCE_0001,behaviour,FP,C11,20,,"This medication works by increasing the movement of fluid, of food and waste through your stomach intestines."
+OSCE_0001,behaviour,FP,C14,22,,"And for your symptoms, you should see mild results and bowel movement should improve in about a week. but it takes several weeks for full effect."
+OSCE_0001,behaviour,FP,C15,22,,"And for your symptoms, you should see mild results and bowel movement should improve in about a week. but it takes several weeks for full effect."
+OSCE_0001,behaviour,FP,C23,32,,"is to follow up with your doctor regularly and obviously don't let anyone else take your medication just because they're having the same symptoms as you, okay?"
+OSCE_0001,behaviour,FP,C24,34,,What questions do you have for me?
+OSCE_0002,entity,BOUNDARY,INDICATION,14,Diarrhea,diarrhea caused by IVS
+OSCE_0002,entity,FN,INDICATION,5,Diarrhea,
+OSCE_0002,entity,FN,INDICATION,5,IVBS,
+OSCE_0002,entity,FN,DOSE,8,100 milligrams,
+OSCE_0002,entity,FN,INDICATION,11,Diarrhea,
+OSCE_0002,entity,FN,CONDITION,14,Gallbladder problems,
+OSCE_0002,entity,FN,CONDITION,14,Liver problems,
+OSCE_0002,entity,FN,INDICATION,14,IVS,
+OSCE_0002,entity,FN,SIDE_EFFECT,17,Nausea,
+OSCE_0002,entity,FN,SIDE_EFFECT,18,Abnormal Constipation,
+OSCE_0002,entity,FN,INDICATION,21,Diarrhea,
+OSCE_0002,entity,FN,SIDE_EFFECT,25,Constipation,
+OSCE_0002,entity,FN,SIDE_EFFECT,29,Stomach pain,
+OSCE_0002,entity,FN,SIDE_EFFECT,30,Abdominal pain,
+OSCE_0002,entity,FP,MEDICATION,8,,100 milligrams
+OSCE_0002,entity,FP,SIDE_EFFECT,18,,itchy
+OSCE_0002,entity,FP,CONDITION,25,,constipation
+OSCE_0002,entity,FP,CONDITION,29,,stomach pain
+OSCE_0002,behaviour,FN,C01,0,"Hi, I'm JoVanny. I'm your student pharmacist. What are you picking up today?",
+OSCE_0002,behaviour,FN,C11,8,"Great. Thank you so much. So I see that you're picking up Fibrizy, 100 milligrams. So are you allergic to any medications or any foods?",
+OSCE_0002,behaviour,FN,C23,14,"so this is a medication that's going to help with your diarrhea because it is for diarrhea caused by IVS. And so it's a great option for you. And before we continue, do you have any liver problems or gallbladder problems by any chance? Okay great, because this medication is not a good option for anyone who has any of those conditions. So in terms of the pill, it is a, so this medication is a pink tablet and you will be taking one by mouth two times per day with food. Right? And if you happen to miss a dose, simply skip that dose and then continue to your next dose and continue as usual. So don't double up on any of your doses.",
+OSCE_0002,behaviour,FN,C17,17,"So yeah, you want to take the medication with food because it's mainly because one of the main side effects is nausea. And to off to limit your chance of getting the nausea, you want to make sure you take it with food. Yeah, that's one of the reasons.",
+OSCE_0002,behaviour,FN,C18,21,"Yes. So you don't want to drink any alcohol when you're taking this medication. You want to really limit your alcohol use because that's going to put you at risk of pancreatitis, inflammation of your pancreas. And it can be painful and obviously it's just not a good thing. So stay away from alcohol while you're on this medication. And you said you're not taking any other medications. You don't have high cholesterol or anything like that. Wonderful. And if you notice that your diarrhea is improving, then that's how you know the medication is working for you. And if your symptoms worsen, of course, discontinue the medication and contact your provider immediately. And",
+OSCE_0002,behaviour,FN,C20,21,"Yes. So you don't want to drink any alcohol when you're taking this medication. You want to really limit your alcohol use because that's going to put you at risk of pancreatitis, inflammation of your pancreas. And it can be painful and obviously it's just not a good thing. So stay away from alcohol while you're on this medication. And you said you're not taking any other medications. You don't have high cholesterol or anything like that. Wonderful. And if you notice that your diarrhea is improving, then that's how you know the medication is working for you. And if your symptoms worsen, of course, discontinue the medication and contact your provider immediately. And",
+OSCE_0002,behaviour,FN,C24,26,"Yes. And just before we wrap up here, I want to make sure that you're going to take the medication as you should when you go home. So really quickly, how many pills are you going to take per day?",
+OSCE_0002,behaviour,FN,C26,28,"Yes. And are you going to take it with food or without food? With food. OK. And if you experience side effects, what will you do? I'll reach out to my doctor. Awesome. Do you have any more questions for me? Will I experience me?",
+OSCE_0002,behaviour,FP,C09,14,,So this is a medication that's going to help with your diarrhea because it is for diarrhea caused by IVS. And so it's a great option for you.
+OSCE_0002,behaviour,FP,C11,14,,So this is a medication that's going to help with your diarrhea because it is for diarrhea caused by IVS. And so it's a great option for you.
+OSCE_0002,behaviour,FP,C14,14,,So this is a medication that's going to help with your diarrhea because it is for diarrhea caused by IVS. And so it's a great option for you.
+OSCE_0002,behaviour,FP,C15,14,,So this is a medication that's going to help with your diarrhea because it is for diarrhea caused by IVS. And so it's a great option for you.
+OSCE_0002,behaviour,FP,C17,18,,"a lot of people, well, some people experience a generalized rash. It can be red or itchy."
+OSCE_0002,behaviour,FP,C18,20,,So you don't want to drink any alcohol when you're taking this medication.
+OSCE_0002,behaviour,FP,C20,22,,"if your side effects are severe, make sure you contact your provider."
+OSCE_0002,behaviour,FP,C23,26,,"So really quickly, how many pills are you going to take per day?"
+OSCE_0002,behaviour,FP,C24,28,,Do you have any more questions for me?
+OSCE_0002,behaviour,FP,C25,28,,Do you have any more questions for me?
+OSCE_0002,behaviour,FP,C27,31,,"Yes, that's everything I have for you today."
+OSCE_0005,entity,FN,MEDICATION,2,Lucina Perola,
+OSCE_0005,entity,FN,INDICATION,9,high blood pressure,
+OSCE_0005,entity,FN,FREQUENCY,11,once a day,
+OSCE_0005,entity,FN,INDICATION,13,blood pressure,
+OSCE_0005,entity,FN,MEDICATION,15,Advil,
+OSCE_0005,entity,FN,MEDICATION,15,Aleve,
+OSCE_0005,entity,FN,INDICATION,17,blood pressure,
+OSCE_0005,entity,FN,DURATION,19,a week or two,
+OSCE_0005,entity,FN,INDICATION,19,blood pressure,
+OSCE_0005,entity,FP,CONDITION,9,,high blood pressure
+OSCE_0005,entity,FP,DURATION,13,,continuously
+OSCE_0005,entity,FP,MEDICATION,25,,Metformin
+OSCE_0005,entity,FP,MEDICATION,25,,Prasuvastatin
+OSCE_0005,behaviour,FN,C01,0,"Hi, how are you? Hi, how are you? My name's Natalie. I'm the pharmacy intern. Are you picking a prescription for yourself or for someone else?",
+OSCE_0005,behaviour,FN,C04,2,"All right. Can I just get your name and date of birth, please? Sure. It's Holly Newman, and it says 321-82. Perfect. So which medication are you picking out today? It's just for the now. I think it's called Lucina Perola. OK, so we have that here. I'm just going",
+OSCE_0005,behaviour,FN,C07,7,Are you having any trouble staying with those medications as you're supposed to every day?,
+OSCE_0005,behaviour,FN,C19,13,"far. I had no idea. It's almost like talking about that. Do you mind if I counsel you on the medication for a little bit? No, that'd be great. OK. So the medication you're picking up is called Zestro. Generically, it's a Sinopro. It's a 10 milligram tablet. It's a small round tablet, and you'll by mouth daily. You can take it with water, you can take it with or without food, whichever is more convenient for you. And it doesn't matter which time of day you take the medication, as long as you're taking it at the same time every day. So if you want to take it in the morning, you can, at night, you can, up to you. So this medication is to treat your high blood pressure. And it is a medication you're going to take continuously. So while you're taking the medication, it's going to help to keep the blood pressure down. But if you were to stop it, it's not going to preventively keep your blood pressure down. So you want to make sure you stay adherent with the medication.",
+OSCE_0005,behaviour,FN,C17,17,"It's very useful to have a blood pressure cuff at home and keep a log of your blood pressure every day. Because when you're following up with the doctor, you're seeing just one snapshot in time. And that's giving us a very good overall picture of how your blood pressure is controlled. But if you're keeping a log every day, that should help out a little bit. Yeah, that's true. As far as safety monitoring, you want to look out for changes in your urine. Very rare, but if you see any dark or bloody urine, you want to give the doctor a call, OK? Uh-huh. And then as far as storage, you want to keep it in a room temperature, in a room that's not too moist. So you don't want to keep it in the bathroom. You could keep it in the kitchen, in a medicine cabinet, or in your bedroom, somewhere that doesn't get overly hot or overly cold.",
+OSCE_0005,behaviour,FN,C21,17,"It's very useful to have a blood pressure cuff at home and keep a log of your blood pressure every day. Because when you're following up with the doctor, you're seeing just one snapshot in time. And that's giving us a very good overall picture of how your blood pressure is controlled. But if you're keeping a log every day, that should help out a little bit. Yeah, that's true. As far as safety monitoring, you want to look out for changes in your urine. Very rare, but if you see any dark or bloody urine, you want to give the doctor a call, OK? Uh-huh. And then as far as storage, you want to keep it in a room temperature, in a room that's not too moist. So you don't want to keep it in the bathroom. You could keep it in the kitchen, in a medicine cabinet, or in your bedroom, somewhere that doesn't get overly hot or overly cold.",
+OSCE_0005,behaviour,FN,C22,18,"And if you were to miss a dose, you can take it as soon as you remember, as long as it's not too close. So say you're taking the medication at 9 o'clock in the morning every day, you remember at 2 p.m., that's okay. Take the medication. But if you were to remember in the next morning at 7 or 8 in the morning, just skip that dose. Take it as that day, okay? So you don't want to take two doses at once. I gotcha. Yeah. Okay. And as far as integrating this into your daily life, maybe you want to take it with breakfast or if you drink, tea in the morning, whether just take it with something that's a little bit of a ritual to make sure you're staying on schedule, okay?",
+OSCE_0005,behaviour,FN,C23,18,"And if you were to miss a dose, you can take it as soon as you remember, as long as it's not too close. So say you're taking the medication at 9 o'clock in the morning every day, you remember at 2 p.m., that's okay. Take the medication. But if you were to remember in the next morning at 7 or 8 in the morning, just skip that dose. Take it as that day, okay? So you don't want to take two doses at once. I gotcha. Yeah. Okay. And as far as integrating this into your daily life, maybe you want to take it with breakfast or if you drink, tea in the morning, whether just take it with something that's a little bit of a ritual to make sure you're staying on schedule, okay?",
+OSCE_0005,behaviour,FN,C14,19,"So you do have zero refills on this medication. The doctor would like to follow up with you, make sure it's working before he keeps you on this as a long-term therapy, okay? So I recommend you follow up with the doctor in about a week or two just to make sure that your blood pressure is under control. To make sure I covered everything, can you tell me what this medication was for and how to use it?",
+OSCE_0005,behaviour,FN,C26,25,"I don't see any. No, I can't imagine. What questions do you have for me today? So here's the thing, I'm taking the other two medications with breakfast already, the Metformin and the Prasuvastatin. And then I have to take metformin again at night. I usually take it with my dinner. So can I take it then? Yes, you can take it at",
+OSCE_0005,behaviour,FP,C14,13,,So this medication is to treat your high blood pressure. And it is a medication you're going to take continuously.
+OSCE_0005,behaviour,FP,C17,14,,"You want to be careful operating machinery on this medication just while you're getting used to it to start, okay?"
+OSCE_0005,behaviour,FP,C19,16,,"As far as monitoring, it's very useful to have a blood pressure cuff at home and keep a log of your blood pressure every day."
+OSCE_0005,behaviour,FP,C21,18,,"And if you were to miss a dose, you can take it as soon as you remember, as long as it's not too close."
+OSCE_0005,behaviour,FP,C23,19,,"And as far as integrating this into your daily life, maybe you want to take it with breakfast or if you drink, tea in the morning, whether just take it with something that's a little bit of a ritual to make sure you're staying on schedule, okay?"
+OSCE_0005,behaviour,FP,C24,20,,So it's from a high blood pressure and I should take it just once a day. Don't double up if I forget.
+OSCE_0005,behaviour,FP,C24,21,,"That's it. And what should you expect while taking the medication? So I might get dizzy or there might be confusion, so I should look out for that. I might get a headache."
+OSCE_0005,behaviour,FP,C26,26,,What questions do you have for me today?

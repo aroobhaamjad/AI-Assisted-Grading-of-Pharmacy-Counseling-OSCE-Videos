@@ -1,0 +1,298 @@
+{
+  "split": "test",
+  "evaluated_at": "2026-12-11T06:48:04+00:00",
+  "instructor_recordings": [
+    "OSCE_0007",
+    "OSCE_0008",
+    "OSCE_0009",
+    "OSCE_0010"
+  ],
+  "systems": {
+    "llm_grader": {
+      "recordings": [
+        "OSCE_0007",
+        "OSCE_0008",
+        "OSCE_0009",
+        "OSCE_0010"
+      ],
+      "pooled": {
+        "n_items": 108,
+        "exact_agreement": 0.787,
+        "kappa": 0.5363
+      },
+      "totals": {
+        "n": 4,
+        "icc_2_1": -0.9149,
+        "mean_abs_difference": 3.5,
+        "mean_signed_difference_ai_minus_instructor": -1.5,
+        "per_recording": [
+          {
+            "id": "OSCE_0007",
+            "ai": 29,
+            "instructor": 31
+          },
+          {
+            "id": "OSCE_0008",
+            "ai": 31,
+            "instructor": 27
+          },
+          {
+            "id": "OSCE_0009",
+            "ai": 27,
+            "instructor": 33
+          },
+          {
+            "id": "OSCE_0010",
+            "ai": 30,
+            "instructor": 32
+          }
+        ]
+      },
+      "per_criterion": {
+        "C01": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.75,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 0.75,
+          "instructor_mean": 1.0
+        },
+        "C02": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 1.0
+        },
+        "C03": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.25,
+          "kappa": -0.5,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 0.75,
+          "instructor_mean": 0.5
+        },
+        "C04": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 1.0
+        },
+        "C05": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 1.0
+        },
+        "C06": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.75,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 0.75,
+          "instructor_mean": 1.0
+        },
+        "C07": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.5,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 0.5,
+          "instructor_mean": 1.0
+        },
+        "C08": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.75,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 0.75
+        },
+        "C09": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.25,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 0.25
+        },
+        "C10": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 1.0
+        },
+        "C11": {
+          "n": 4,
+          "max_points": 2,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 2.0,
+          "instructor_mean": 2.0
+        },
+        "C12": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 1.0
+        },
+        "C13": {
+          "n": 4,
+          "max_points": 3,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 3.0,
+          "instructor_mean": 3.0
+        },
+        "C14": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.75,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 0.75,
+          "instructor_mean": 1.0
+        },
+        "C15": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 1.0
+        },
+        "C16": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 1.0
+        },
+        "C17": {
+          "n": 4,
+          "max_points": 2,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 2.0,
+          "instructor_mean": 2.0
+        },
+        "C18": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.0,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 0.0,
+          "instructor_mean": 1.0
+        },
+        "C19": {
+          "n": 4,
+          "max_points": 2,
+          "exact_agreement": 0.75,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": 0.0,
+          "ai_mean": 1.5,
+          "instructor_mean": 2.0
+        },
+        "C20": {
+          "n": 4,
+          "max_points": 2,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 2.0,
+          "instructor_mean": 2.0
+        },
+        "C21": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.75,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 0.75,
+          "instructor_mean": 1.0
+        },
+        "C22": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 1.0
+        },
+        "C23": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.75,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 0.75
+        },
+        "C24": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.75,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 0.75
+        },
+        "C25": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.5,
+          "kappa": -0.3333,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 0.75,
+          "instructor_mean": 0.75
+        },
+        "C26": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 0.75,
+          "kappa": 0.0,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 0.75,
+          "instructor_mean": 1.0
+        },
+        "C27": {
+          "n": 4,
+          "max_points": 1,
+          "exact_agreement": 1.0,
+          "kappa": null,
+          "weighted_kappa_quadratic": null,
+          "ai_mean": 1.0,
+          "instructor_mean": 1.0
+        }
+      }
+    }
+  }
+}
