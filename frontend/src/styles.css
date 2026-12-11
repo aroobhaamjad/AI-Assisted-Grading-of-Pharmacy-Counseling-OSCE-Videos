@@ -85,6 +85,8 @@ nav a.active { background: var(--primary-soft); color: var(--primary); }
 main { flex: 1; }
 .page { max-width: 1400px; margin: 0 auto; padding: 1.5rem; }
 .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+.export-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
+.export-buttons { display: flex; gap: 0.5rem; }
 .footer { text-align: center; font-size: 0.75rem; color: var(--muted); padding: 1rem; border-top: 1px solid var(--border); }
 
 .muted { color: var(--muted); }

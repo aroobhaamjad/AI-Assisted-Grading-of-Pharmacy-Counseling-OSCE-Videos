@@ -23,9 +23,12 @@ sentence-transformers>=3.0,<7
 # --- Steps 4-8 and evaluation ---
 requests>=2.31
 rapidfuzz>=3.0
-openpyxl>=3.1
+openpyxl>=3.1                     # .xlsx score export + instructor-grade import
 numpy>=2.1
 python-dotenv>=1.0
+
+# --- score export to PDF (export_scores.py; the .xlsx export needs only openpyxl above) ---
+reportlab>=4.0
 
 # --- API (api.py) ---
 fastapi>=0.115

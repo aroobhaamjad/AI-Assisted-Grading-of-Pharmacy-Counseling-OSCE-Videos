@@ -21,6 +21,7 @@ Endpoints (architecture document, section 7.1, plus what the review UI needs):
     GET  /api/videos/{id}/review/history    every saved version of the review (audit log)
     GET  /api/evaluation/results            every evaluation file in data/evaluations
     POST /api/evaluation/grading            recompute AI-vs-instructor agreement
+    GET  /api/export/scores?format=xlsx|pdf download all student scores (instructor-sheet layout)
 
 PRIVACY / SECURITY: this is a LOCAL prototype. It listens on 127.0.0.1 only and has no login.
 Before it is put on a network or the internet it needs authentication, HTTPS and
@@ -57,6 +58,7 @@ AUDIO_DIR = STORAGE / "audio"
 RESULTS_DIR = STORAGE / "results"
 REVIEWS_DIR = STORAGE / "reviews"
 UPLOAD_TMP = STORAGE / "uploads_tmp"
+EXPORT_DIR = STORAGE / "exports"
 FRONTEND_ORIGINS = os.environ.get("OSCE_FRONTEND_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
 
 app = FastAPI(title="OSCE AI-Assisted Grading API", version="1.0")
@@ -431,6 +433,31 @@ def evaluation_grading(split: Literal["all", "dev", "test"] = "all"):
         return run(split, quiet=True)
     except (FileNotFoundError, ValueError) as exc:
         raise HTTPException(400, str(exc))
+
+
+@app.get("/api/export/scores")
+def export_all_scores(format: Literal["xlsx", "pdf"] = "xlsx"):
+    """Export every recording's student scores as one spreadsheet (.xlsx) or report (.pdf),
+    laid out like the instructor's scoring sheet (one row per recording, one column per
+    criterion, plus totals). Reviewed grades are used where a review exists, otherwise the
+    AI suggestion; the Status column says which."""
+    import export_scores
+
+    EXPORT_DIR.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    try:
+        if format == "pdf":
+            path = EXPORT_DIR / f"student_scores_{stamp}.pdf"
+            export_scores.build_pdf(path)
+            media = "application/pdf"
+        else:
+            path = EXPORT_DIR / f"student_scores_{stamp}.xlsx"
+            export_scores.build_xlsx(path)
+            media = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    except ImportError as exc:                     # e.g. reportlab not installed for PDF
+        raise HTTPException(501, f"{format.upper()} export is unavailable: {exc}. "
+                                 f"Install the reporting dependencies (pip install -r requirements.txt).")
+    return FileResponse(path, media_type=media, filename=path.name)
 
 
 # ===========================================================================

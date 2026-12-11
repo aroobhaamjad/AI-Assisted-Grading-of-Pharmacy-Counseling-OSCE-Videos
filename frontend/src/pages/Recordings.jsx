@@ -172,12 +172,28 @@ export default function Recordings() {
   const graded = rows?.filter((r) => r.stages.grade).length ?? 0;
   const flagged = rows?.reduce((n, r) => n + (r.ai_totals?.criteria_needing_review || 0), 0) ?? 0;
 
+  const exportScores = (format) => {
+    const a = document.createElement("a");
+    a.href = api.exportScoresUrl(format);
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
   return (
     <div className="page">
       <div className="page-head">
         <div>
           <h1>Recordings</h1>
           <p className="muted">Anonymised OSCE recordings, pipeline progress and review status.</p>
+        </div>
+        <div className="export-actions">
+          <span className="small muted">Export all student scores</span>
+          <div className="export-buttons">
+            <button className="btn secondary" disabled={!graded} title={graded ? "Download an Excel spreadsheet of every recording's scores" : "No graded recordings yet"} onClick={() => exportScores("xlsx")}>Excel</button>
+            <button className="btn secondary" disabled={!graded} title={graded ? "Download a PDF of every recording's scores" : "No graded recordings yet"} onClick={() => exportScores("pdf")}>PDF</button>
+          </div>
         </div>
       </div>
 

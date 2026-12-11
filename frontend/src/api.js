@@ -46,6 +46,7 @@ export const api = {
   audioUrl: (id) => `/api/videos/${id}/audio`,
   evaluation: () => request("/api/evaluation/results"),
   runAgreement: (split = "all") => request(`/api/evaluation/grading?split=${split}`, { method: "POST" }),
+  exportScoresUrl: (format = "xlsx") => `/api/export/scores?format=${format}`,
 };
 
 export function fmtTime(sec) {
