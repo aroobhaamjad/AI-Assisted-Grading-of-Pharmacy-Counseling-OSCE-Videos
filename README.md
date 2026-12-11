@@ -3,7 +3,7 @@
 A decision-support prototype: an OSCE recording goes in; rubric score **suggestions** with
 timestamped evidence, confidence and feedback come out. The instructor reviews them in a web
 app and makes the final grade. Everything runs locally (CPU is fine); no transcript text leaves
-the machine. The only external call is the RxNorm lookup of medication names (see *Privacy*).
+the machine. The only external call is the RxNorm lookup of medication names (approved; see *Privacy*).
 
 ```
 Video/audio → Ingestion → FFmpeg audio → WhisperX transcript → Speaker diarization
@@ -32,6 +32,7 @@ Video/audio → Ingestion → FFmpeg audio → WhisperX transcript → Speaker d
 | `evaluate_extraction.py` | Extraction P/R/F1 | `data/evaluations/extraction_eval_<split>.json` |
 | `evaluate_matching.py` | Matching + validated-evidence P/R/F1, recall@k | `data/evaluations/matching_eval_<split>.json` |
 | `evaluate_grading.py` | AI vs instructor: kappa, agreement, ICC | `data/evaluations/grading_agreement_<split>.json` |
+| `model_selection.py` | Dev/test split; compare embedding models, grading LLMs, Whisper sizes | `data/evaluations/model_selection_*.json`, `data/model_selection/` |
 
 Configuration files (in `data/`, versioned): `data/rubric/rubric.json`,
 `data/rubric/partial_credit.json`, `data/glossary/medications.json`; plus `lexicon.json` in the project root.
@@ -68,9 +69,18 @@ whether the app can reach it.)
    background; the stage chips turn green as they finish. Use *Re-run from …* to redo a stage.
 2. **Review**: each criterion shows the AI score, confidence, *Review* flag, evidence (click a timestamp
    to play the audio there and highlight the line), justification, feedback and evidence gaps.
-   Set the instructor score, add comments, **Save draft** or **Finalize grade**. Every saved version
-   and every changed score is logged (`GET /api/videos/{id}/review/history`).
+   All AI-suggested scores are pre-filled: change only the ones you disagree with, pick C28 (the AI does
+   not score it) in the bar at the bottom, then **Publish final grade**. Every saved version and every
+   changed score is logged (`GET /api/videos/{id}/review/history`).
 3. **Evaluation**: shows every metric file in `data/evaluations`; **Recompute** refreshes the AI-vs-instructor agreement.
+
+On the **Recordings** page, **Export all student scores → Excel / PDF** downloads one file with every
+recording's scores, laid out like the instructor's scoring sheet (one row per recording, one column per
+criterion, plus a total). The exported score is the instructor's reviewed grade where a review exists,
+otherwise the AI suggestion — a **Status** column says which, so AI guesses are never shown as final
+grades. C28 (instructor-only) is left out, to match the instructor sheet. From the command line:
+`python export_scores.py scores.xlsx` or `python export_scores.py scores.pdf`. (PDF needs `reportlab`;
+Excel needs only `openpyxl`.)
 
 Frontend development with hot reload: run the API as above, then `cd frontend && npm run dev`
 and open http://localhost:5173.
@@ -102,6 +112,49 @@ Your four recordings that are already diarized only need: `python pipeline.py OS
    Use grades the instructor gave **without** seeing the AI output.
 5. Tune `--top-k` / `--min-similarity` (matching) and prompts on **dev** only; run `--split test` once at the end.
 
+## Model selection (python model_selection.py)
+
+Compares candidate models on the **dev** recordings and writes results the Evaluation page shows.
+
+1. Fix the split once (put recordings you already inspected in dev):
+   `python model_selection.py split --dev OSCE_0001,OSCE_0002,OSCE_0003,OSCE_0004,OSCE_0005,OSCE_0006 --test OSCE_0007,OSCE_0008,OSCE_0009,OSCE_0010`
+2. Embedding models (Stage 7, minutes; needs gold annotation files for dev recordings and internet once
+   per model to download it): `python model_selection.py embeddings`
+3. Grading LLMs (Stage 8, hours on CPU; needs `data/semantic_matches` and `data/gold/instructor_scores.xlsx`).
+   Pull the models first: `ollama pull qwen2.5:7b` and `ollama pull mistral:7b` (about 4–5 GB each).
+   You can run one model per session; finished recordings are skipped and earlier models' results are kept:
+   `python model_selection.py llm --models llama3.1:8b`, then `--models qwen2.5:7b`, and so on.
+4. Optional Whisper size: `python model_selection.py whisper --models small,medium`.
+   Drug-name list: put the drug names of your OSCE stations in `data/glossary/asr_vocabulary.txt`
+   (one per line) and compare `--models medium,medium+prompt,medium+hotwords`. Use the winner with
+   `python transcription.py <ID> --model medium --vocab prompt` (or `pipeline.py --whisper-vocab prompt`).
+5. `python model_selection.py report` writes `data/evaluations/model_selection_report_dev.md`
+   (tables to paste into the document).
+6. Set the chosen models as defaults (`DEFAULT_MODEL` in `semantic_matching.py`, `DEFAULT_MODEL` in
+   `extraction.py`, which the grader also uses), re-run `pipeline.py ... --from match`, then evaluate ONCE on test:
+   `python model_selection.py llm --split test --models <chosen>`.
+
+Each run of `llm` uses the semantic matches that exist at that moment, so choose the embedding model first.
+
+**Combined decision** (grader + extraction step): `--models llama3.1:8b+combine` scores the existing
+llama results with the rule "where the grader gave 0 but the extraction step has a verified student
+quote, give the points and flag for review" in seconds, without re-grading. If it wins, apply it to a
+graded recording with `python grading.py OSCE_0001 --combine-existing`, grade new ones with
+`--combine`, or set `COMBINE_WITH_EXTRACTION = True` in `grading.py` to make it the default (pipeline and app).
+
+## Station medication (no drug list to maintain)
+
+Type the drug counseled at the station when uploading (or later with **Add/Edit** in the Recordings
+table, or `python station_meds.py OSCE_0002 Viberzi`). It is looked up in RxNorm, so its brand and
+generic names are found automatically (Viberzi → eluxadoline). Those names are then:
+* given to the grader, so it knows the correct brand/generic pair even when speech recognition
+  misspelled it (grader instructions g3);
+* given to speech recognition when "Transcription: expect the station's drug names" is On
+  (or `--vocab prompt|hotwords` on the command line). `data/glossary/asr_vocabulary.txt` is optional extra words.
+A "check" badge means the name was not found exactly in RxNorm, or RxNav could not be reached.
+After adding or changing it for a recording that was already processed, re-run from **Grade**
+(and from **Transcribe** if you want speech recognition to use it).
+
 ## Partial credit
 
 `data/rubric/partial_credit.json` lists criteria worth one point per component. C11 and C13 are
@@ -125,7 +178,7 @@ After adding, re-run from `extract` (or at least from `match`) for the change to
 * The app has **no login** and listens on 127.0.0.1 only. Before it is ever put on a network:
   authentication, HTTPS, access control, and institutional approval for storage and hosting.
 * `grounding.py` sends single medication/allergy terms (no transcript, no IDs) to the public NLM RxNav
-  API. 
+  API. The advisor/client confirmed this does not need institutional approval.
 
 ## Tests
 
