@@ -42,9 +42,11 @@ from partial_credit import load_partial_credit
 
 DEFAULT_MODEL = "llama3.1:8b"
 DEFAULT_BASE_URL = "http://localhost:11434"
-DEFAULT_NUM_CTX = 8192        # context window we ask Ollama for (prompt + answer must fit)
+DEFAULT_NUM_CTX = 16384       # context window we ask Ollama for (prompt + answer must fit)
+MAX_NUM_CTX = 32768           # ceiling when auto-growing the window on a retry
 DEFAULT_SEED = 42
-MAX_OUTPUT_TOKENS = 4096
+MAX_OUTPUT_TOKENS = 8192      # cap on the answer; auto-doubled (up to this ceiling) on a retry
+MAX_OUTPUT_TOKENS_CEILING = 16384
 REQUEST_TIMEOUT_SEC = 1800    # CPU inference is slow; be patient
 CHARS_PER_TOKEN = 3.0         # deliberately pessimistic estimate (English is ~4)
 PROMPT_VERSION = "v3"       # bump when you edit the prompts, so results stay traceable
@@ -224,25 +226,47 @@ def check_ollama(base_url: str, model: str) -> None:
 
 def call_ollama(messages: list[dict], schema: dict, *, model: str, base_url: str,
                 num_ctx: int, seed: int, max_output_tokens: int = MAX_OUTPUT_TOKENS) -> tuple[dict, dict]:
-    """One chat request with schema-constrained output. Returns (parsed_json, usage)."""
-    needed = estimate_tokens(messages) + 1500           # 1500 = room for the answer
-    if needed > num_ctx:
-        raise RuntimeError(
-            f"Prompt is about {needed} tokens but --num-ctx is {num_ctx}. A too-small "
-            "window makes Ollama silently cut off the start of the prompt. "
-            "Raise --num-ctx (more RAM) or process a shorter transcript."
-        )
-    payload = {
-        "model": model, "messages": messages, "stream": False, "format": schema,
-        "options": {"temperature": 0, "seed": seed, "num_ctx": num_ctx,
-                    "num_predict": max_output_tokens},
-    }
-    resp = requests.post(f"{base_url}/api/chat", json=payload, timeout=REQUEST_TIMEOUT_SEC)
-    resp.raise_for_status()
-    body = resp.json()
+    """One chat request with schema-constrained output. Returns (parsed_json, usage).
 
-    if body.get("done_reason") == "length":
-        raise RuntimeError("Model output was cut off (hit the token limit); the JSON is incomplete.")
+    If the answer is cut off because it hit the output-token cap (common on long
+    transcripts, where the extracted list is large), we automatically retry with a
+    bigger answer cap -- and a bigger window to fit it -- up to safe ceilings, before
+    giving up. This keeps long recordings from failing outright.
+    """
+    prompt_tokens_est = estimate_tokens(messages)
+
+    while True:
+        needed = prompt_tokens_est + max_output_tokens
+        if needed > num_ctx:
+            # Grow the window to fit the prompt plus the intended answer, if we can.
+            num_ctx = min(MAX_NUM_CTX, needed)
+        if prompt_tokens_est + 512 > num_ctx:
+            raise RuntimeError(
+                f"Prompt is about {prompt_tokens_est} tokens but the window is only {num_ctx}. "
+                "A too-small window makes Ollama silently cut off the start of the prompt. "
+                "Raise --num-ctx (more RAM) or process a shorter transcript."
+            )
+        payload = {
+            "model": model, "messages": messages, "stream": False, "format": schema,
+            "options": {"temperature": 0, "seed": seed, "num_ctx": num_ctx,
+                        "num_predict": max_output_tokens},
+        }
+        resp = requests.post(f"{base_url}/api/chat", json=payload, timeout=REQUEST_TIMEOUT_SEC)
+        resp.raise_for_status()
+        body = resp.json()
+
+        if body.get("done_reason") == "length":
+            # The answer was truncated. Double the answer cap (and window) and retry.
+            if max_output_tokens < MAX_OUTPUT_TOKENS_CEILING:
+                max_output_tokens = min(MAX_OUTPUT_TOKENS_CEILING, max_output_tokens * 2)
+                continue
+            raise RuntimeError(
+                "Model output was cut off (hit the token limit) even at the maximum answer "
+                f"size ({MAX_OUTPUT_TOKENS_CEILING} tokens); the JSON is incomplete. "
+                "This recording is unusually long -- split it or shorten the transcript."
+            )
+        break
+
     usage = {"prompt_tokens": body.get("prompt_eval_count"), "output_tokens": body.get("eval_count")}
     if usage["prompt_tokens"] and usage["prompt_tokens"] + (usage["output_tokens"] or 0) >= num_ctx:
         raise RuntimeError(
