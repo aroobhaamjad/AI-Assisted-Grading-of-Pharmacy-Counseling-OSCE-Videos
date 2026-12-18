@@ -69,6 +69,61 @@ function Agreement({ data }) {
   ));
 }
 
+
+const MS_COLUMNS = {
+  embedding: [
+    ["Recall@1", (c) => num(c.recall_at_k?.["1"])], ["Recall@3", (c) => num(c.recall_at_k?.["3"])],
+    ["Recall@5", (c) => num(c.recall_at_k?.["5"])], ["Recall@10", (c) => num(c.recall_at_k?.["10"])],
+    ["MRR", (c) => num(c.mrr)], ["s / recording", (c) => num(c.seconds_per_recording, 2)],
+  ],
+  llm: [
+    ["Kappa", (c) => num(c.kappa)], ["Agreement", (c) => pct(c.exact_agreement)], ["ICC totals", (c) => num(c.icc_2_1)],
+    ["Mean |diff|", (c) => num(c.mean_abs_difference, 2)], ["s / recording", (c) => num(c.seconds_per_recording, 0)],
+    ["Verification issues", (c) => pct(c.verification_issue_rate)],
+  ],
+  whisper: [
+    ["WER", (c) => pct(c.wer)], ["Strict WER", (c) => pct(c.wer_strict)], ["Medication recall", (c) => pct(c.medication_recall)],
+    ["Dosage F1", (c) => pct(c.dosage_f1)], ["s / recording", (c) => num(c.seconds_per_recording, 0)],
+    ["Real-time factor", (c) => num(c.real_time_factor, 2)],
+  ],
+};
+const MS_TITLES = { embedding: "Embedding model (Stage 7)", llm: "Grading LLM (Stage 8)", whisper: "Whisper model size (Step 2)" };
+
+function ModelSelection({ r }) {
+  const cols = MS_COLUMNS[r.component] || [];
+  const rows = [...r.candidates, ...(r.baseline ? [{ ...r.baseline, ok: true, baseline: true }] : [])];
+  return (
+    <div className="subsection">
+      <h3>{MS_TITLES[r.component] || r.component}</h3>
+      <p className="small muted">
+        Split: {r.split} · {r.ids.length} recording{r.ids.length === 1 ? "" : "s"} · Rule: {r.selection_rule}
+      </p>
+      <div className="table-scroll">
+        <table className="table compact">
+          <thead>
+            <tr><th>Model</th>{cols.map(([h]) => <th key={h} className="right">{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map((c) => (
+              <tr key={c.model} className={c.model === r.suggested ? "suggested" : ""}>
+                <td className="mono">
+                  {c.model}
+                  {c.model === r.suggested && <span className="badge ok" style={{ marginLeft: 8 }}>suggested</span>}
+                  {c.baseline && <span className="badge neutral" style={{ marginLeft: 8 }}>baseline</span>}
+                </td>
+                {c.ok
+                  ? cols.map(([h, f]) => <td key={h} className="right">{f(c)}</td>)
+                  : <td colSpan={cols.length} className="error-cell">failed: {c.error || "see console"}</td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="small muted">{r.metric_note}</p>
+    </div>
+  );
+}
+
 export default function Evaluation() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
@@ -100,6 +155,7 @@ export default function Evaluation() {
   const extraction = keys.filter((k) => k.startsWith("extraction_eval_"));
   const matching = keys.filter((k) => k.startsWith("matching_eval_"));
   const agreement = keys.filter((k) => k.startsWith("grading_agreement_"));
+  const selection = keys.filter((k) => k.startsWith("model_selection_") && data[k].candidates);
   const summary = data.summary;
 
   return (
@@ -120,6 +176,14 @@ export default function Evaluation() {
         {msg && <div className="notice bad">{msg}</div>}
         {agreement.length === 0 && !msg && <p className="muted">Not computed yet. Add instructor_scores.xlsx and press Recompute.</p>}
         {agreement.map((k) => <div key={k}><p className="small muted">Split: {data[k].split} · {data[k].evaluated_at}</p><Agreement data={data[k]} /></div>)}
+      </Section>
+
+      <Section
+        title="Model selection"
+        subtitle="Candidate models compared on the dev recordings (python model_selection.py). The suggestion follows the stated rule; the final choice is documented by the team."
+      >
+        {selection.length === 0 && <p className="muted">No comparisons yet (python model_selection.py embeddings / llm / whisper).</p>}
+        {selection.map((k) => <ModelSelection key={k} r={data[k]} />)}
       </Section>
 
       <Section title="Transcription (Step 2)" subtitle="Word error rate after normalization, and clinical entity accuracy.">

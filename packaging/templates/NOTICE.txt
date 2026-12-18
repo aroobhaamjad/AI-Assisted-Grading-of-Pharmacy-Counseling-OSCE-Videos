@@ -1,0 +1,17 @@
+OSCE AI-Assisted Grading
+Created by Aroobha Amjad for Touro College of Pharmacy.
+
+This software is provided to the instructor named in the hand-off, free of charge,
+for use within the college's pharmacy counseling OSCE assessment.
+
+Please do not copy, share, redistribute, or publish this software or its parts.
+It is the author's work. If a colleague would like to use it, kindly refer them
+to the author rather than passing on a copy.
+
+The program runs entirely on this computer. Recordings, transcripts and grades stay
+on this machine. Only single medication or allergy terms (never names, transcripts
+or recordings) are sent to the public U.S. National Library of Medicine RxNorm service
+to look up brand and generic drug names.
+
+No warranty is given. The AI-suggested scores are decision support for a qualified
+instructor, who reviews and decides the final grade.

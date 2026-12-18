@@ -1,7 +1,10 @@
 """
 ingestion.py  --  Step 1: get a recording safely into the system.
  
-Pipeline:  upload -> validate -> probe metadata -> anonymize -> record status
+Pipeline:  upload -> validate -> probe metadata -> assign internal id -> record status
+
+The original filename and an optional student name are stored for display; an internal id
+(OSCE_0001 ...) is still used as the stable key for files and pipeline outputs.
  
 Usage:
     python ingestion.py path/to/video.mp4
@@ -56,18 +59,26 @@ def get_db():
 def _create_tables(conn: sqlite3.Connection) -> None:
     conn.execute("""
         CREATE TABLE IF NOT EXISTS recordings (
-            id           INTEGER PRIMARY KEY AUTOINCREMENT,
-            anon_id      TEXT UNIQUE,      -- e.g. OSCE_0001
-            sha256       TEXT UNIQUE,      -- fingerprint of the file content
-            format       TEXT,
-            duration_sec REAL,
-            has_video    INTEGER,
-            size_bytes   INTEGER,
-            status       TEXT,
-            error        TEXT,
-            created_at   TEXT,
-            updated_at   TEXT
+            id                INTEGER PRIMARY KEY AUTOINCREMENT,
+            anon_id           TEXT UNIQUE,   -- stable internal key, e.g. OSCE_0001
+            sha256            TEXT UNIQUE,   -- fingerprint of the file content
+            format            TEXT,
+            duration_sec      REAL,
+            has_video         INTEGER,
+            size_bytes        INTEGER,
+            original_filename TEXT,          -- the uploaded file's name (may hold the student's name)
+            student_name      TEXT,          -- student name entered/edited by the instructor
+            status            TEXT,
+            error             TEXT,
+            created_at        TEXT,
+            updated_at        TEXT
         )""")
+    # Migrate databases created by an earlier (fully anonymised) version.
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(recordings)")}
+    if "original_filename" not in cols:
+        conn.execute("ALTER TABLE recordings ADD COLUMN original_filename TEXT")
+    if "student_name" not in cols:
+        conn.execute("ALTER TABLE recordings ADD COLUMN student_name TEXT")
  
  
 def now() -> str:
@@ -87,6 +98,29 @@ def list_recordings() -> list[dict]:
     with get_db() as conn:
         rows = conn.execute("SELECT * FROM recordings ORDER BY id").fetchall()
     return [dict(r) for r in rows]
+
+
+def set_student_name(anon_id: str, name: str | None) -> dict:
+    """Set or clear the student name shown for a recording. Returns the updated row."""
+    name = (name or "").strip() or None
+    with get_db() as conn:
+        cur = conn.execute("UPDATE recordings SET student_name=?, updated_at=? WHERE anon_id=?",
+                           (name, now(), anon_id))
+        if cur.rowcount == 0:
+            raise KeyError(f"No recording {anon_id}")
+    return get_recording(anon_id)
+
+
+def display_name(rec: dict) -> str:
+    """The human label for a recording: student name, else the original filename (without
+    extension), else the internal id (OSCE_xxxx)."""
+    name = (rec.get("student_name") or "").strip()
+    if name:
+        return name
+    original = (rec.get("original_filename") or "").strip()
+    if original:
+        return Path(original).stem
+    return rec["anon_id"]
 
 
 def get_recording(anon_id: str) -> dict:
@@ -163,7 +197,7 @@ def fmt_duration(seconds: float) -> str:
     return f"{h}:{m:02d}:{s:02d}" if h else f"{m}:{s:02d}"
  
  
-# Anonymization
+# Internal id (stable key; not an anonymisation step any more)
 def next_anon_id(conn: sqlite3.Connection) -> str:
     """OSCE_0001, OSCE_0002... based on the database's own auto-increment counter."""
     row = conn.execute("SELECT COALESCE(MAX(id), 0) + 1 FROM recordings").fetchone()
@@ -171,30 +205,36 @@ def next_anon_id(conn: sqlite3.Connection) -> str:
  
  
 # Main entry point
-def ingest(path_str: str) -> dict:
-    """Register one recording. Returns its database row."""
+def ingest(path_str: str, original_name: str | None = None, student_name: str | None = None) -> dict:
+    """Register one recording. Returns its database row.
+
+    original_name: the uploaded file's own name, kept for reference (may hold the student's name).
+    student_name:  a student name supplied by the instructor at upload time (editable later).
+    """
     path = Path(path_str)
     validate_file(path)
     meta = probe(path)
     digest = sha256_of(path)
- 
+    original_name = Path(original_name).name if original_name else None   # name only, never a path
+    student_name = (student_name or "").strip() or None
+
     with get_db() as conn:
         # Duplicate protection: same content = same recording, whatever it's named.
         dup = conn.execute("SELECT anon_id FROM recordings WHERE sha256=?", (digest,)).fetchone()
         if dup:
             raise ValidationError(f"Duplicate of {dup['anon_id']}")
- 
+
         anon_id = next_anon_id(conn)
         conn.execute(
             """INSERT INTO recordings
                (anon_id, sha256, format, duration_sec, has_video, size_bytes,
-                status, created_at, updated_at)
-               VALUES (?,?,?,?,?,?,?,?,?)""",
+                original_filename, student_name, status, created_at, updated_at)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
             (anon_id, digest, meta["format"], meta["duration_sec"], meta["has_video"],
-             meta["size_bytes"], RECEIVED, now(), now()))
- 
-    # Copy under the anonymous name. The original filename (which may contain a
-    # student's or patient's name) is deliberately NOT stored anywhere.
+             meta["size_bytes"], original_name, student_name, RECEIVED, now(), now()))
+
+    # The file is stored under the internal id (OSCE_xxxx) so the pipeline keys are stable;
+    # the original filename and student name are kept in the database for display.
     dest = RAW_DIR / f"{anon_id}{path.suffix.lower()}"
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     try:

@@ -30,13 +30,15 @@ export const api = {
   rubric: () => request("/api/rubric"),
   videos: () => request("/api/videos"),
   video: (id) => request(`/api/videos/${id}`),
-  upload: (file, medications = "") => {
+  upload: (file, medications = "", studentName = "") => {
     const form = new FormData();
     form.append("file", file);
     form.append("medications", medications);
+    form.append("student_name", studentName);
     return request("/api/videos", { method: "POST", body: form });
   },
   setMedications: (id, medications) => request(`/api/videos/${id}/medications`, json("PUT", { medications })),
+  setName: (id, studentName) => request(`/api/videos/${id}/name`, json("PUT", { student_name: studentName })),
   process: (id, opts) => request(`/api/videos/${id}/process`, json("POST", opts)),
   transcript: (id) => request(`/api/videos/${id}/transcript`),
   grade: (id) => request(`/api/videos/${id}/grade`),

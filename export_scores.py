@@ -20,7 +20,7 @@ from datetime import datetime
 from pathlib import Path
 
 from common import EXCLUDED_CRITERIA, load_rubric, read_json
-from ingestion import STORAGE, get_db, list_recordings
+from ingestion import STORAGE, display_name, get_db, list_recordings
 
 RESULTS_DIR = STORAGE / "results"
 
@@ -94,6 +94,7 @@ def gather(rubric: dict | None = None) -> tuple[list[dict], list[dict]]:
         total = sum(v for v in scores.values() if isinstance(v, int))
         rows.append({
             "id": anon_id,
+            "name": display_name(rec),
             "scores": scores,
             "total": total if status != "Not graded" else None,
             "penalty": penalty,
@@ -127,9 +128,9 @@ def build_xlsx(out_path: Path, rubric: dict | None = None) -> Path:
     base_font = Font(name="Arial", size=10)
     id_font = Font(name="Arial", size=10, bold=True)
 
-    # columns: ID | one per criterion | Total | Penalty | Final total | Status | Reviewer | Updated
+    # columns: Student | ID | one per criterion | Total | Penalty | Final total | Status | Reviewer | Updated
     n_crit = len(criteria)
-    first_crit = 2
+    first_crit = 3
     last_crit = first_crit + n_crit - 1
     col_total = last_crit + 1
     col_pen = col_total + 1
@@ -164,7 +165,8 @@ def build_xlsx(out_path: Path, rubric: dict | None = None) -> Path:
         c.border = border
         return c
 
-    put(1, "ID")
+    put(1, "Student")
+    put(2, "ID")
     for i, c in enumerate(criteria):
         put(first_crit + i, f"{c['criterion_id']}  ({c['max_score']})\n{c['description']}")
     put(col_total, "Total")
@@ -189,7 +191,8 @@ def build_xlsx(out_path: Path, rubric: dict | None = None) -> Path:
                 c.fill = shade
             return c
 
-        cell(1, row["id"], bold=True, align="left")
+        cell(1, row["name"], bold=True, align="left")
+        cell(2, row["id"], align="left")
         for i, c in enumerate(criteria):
             v = row["scores"].get(c["criterion_id"])
             cell(first_crit + i, "" if v is None else v)
@@ -207,7 +210,8 @@ def build_xlsx(out_path: Path, rubric: dict | None = None) -> Path:
         cell(col_upd, row["updated"], align="left")
 
     # Widths
-    ws.column_dimensions["A"].width = 12
+    ws.column_dimensions["A"].width = 22          # Student
+    ws.column_dimensions["B"].width = 12          # ID
     for i in range(n_crit):
         ws.column_dimensions[get_column_letter(first_crit + i)].width = 6.0
     ws.column_dimensions[get_column_letter(col_total)].width = 7
@@ -216,7 +220,7 @@ def build_xlsx(out_path: Path, rubric: dict | None = None) -> Path:
     ws.column_dimensions[get_column_letter(col_status)].width = 14
     ws.column_dimensions[get_column_letter(col_rev)].width = 16
     ws.column_dimensions[get_column_letter(col_upd)].width = 12
-    ws.freeze_panes = ws.cell(hr + 1, 2)
+    ws.freeze_panes = ws.cell(hr + 1, first_crit)
 
     # Second sheet: the criterion legend (id -> name -> full description -> max)
     leg = wb.create_sheet("Criteria")
@@ -282,11 +286,11 @@ def build_pdf(out_path: Path, rubric: dict | None = None) -> Path:
         f"{sum(c['max_score'] for c in criteria)} points across {len(criteria)} criteria. "
         f"Criterion codes are defined in the legend below.", sub))
 
-    # Score matrix: ID | criterion numbers (01..27) | Total | Final | Status
-    head = ["ID"] + [c["criterion_id"][1:] for c in criteria] + ["Tot", "Fin", "Status"]
+    # Score matrix: Student | ID | criterion numbers (01..27) | Total | Final | Status
+    head = ["Student", "ID"] + [c["criterion_id"][1:] for c in criteria] + ["Tot", "Fin", "Status"]
     data = [head]
     for row in rows:
-        line_cells = [row["id"].replace("OSCE_", "")]
+        line_cells = [Paragraph(row["name"], small), row["id"].replace("OSCE_", "")]
         for c in criteria:
             v = row["scores"].get(c["criterion_id"])
             line_cells.append("" if v is None else str(v))
@@ -297,10 +301,11 @@ def build_pdf(out_path: Path, rubric: dict | None = None) -> Path:
         data.append(line_cells)
 
     avail = landscape(letter)[0] - 0.8 * inch
+    name_w = 1.15 * inch
     id_w = 0.5 * inch
     tail_w = [0.3 * inch, 0.3 * inch, 0.5 * inch]
-    crit_w = (avail - id_w - sum(tail_w)) / max(len(criteria), 1)
-    col_widths = [id_w] + [crit_w] * len(criteria) + tail_w
+    crit_w = (avail - name_w - id_w - sum(tail_w)) / max(len(criteria), 1)
+    col_widths = [name_w, id_w] + [crit_w] * len(criteria) + tail_w
 
     t = Table(data, colWidths=col_widths, repeatRows=1)
     ts = [
@@ -308,8 +313,9 @@ def build_pdf(out_path: Path, rubric: dict | None = None) -> Path:
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
         ("FONTSIZE", (0, 0), (-1, -1), 6),
-        ("FONTNAME", (0, 1), (0, -1), "Helvetica-Bold"),
+        ("FONTNAME", (1, 1), (1, -1), "Helvetica-Bold"),
         ("ALIGN", (0, 0), (-1, -1), "CENTER"),
+        ("ALIGN", (0, 1), (0, -1), "LEFT"),
         ("ALIGN", (-1, 1), (-1, -1), "LEFT"),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
         ("GRID", (0, 0), (-1, -1), 0.4, line),

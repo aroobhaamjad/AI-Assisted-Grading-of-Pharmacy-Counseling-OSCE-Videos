@@ -11,6 +11,7 @@ Endpoints (architecture document, section 7.1, plus what the review UI needs):
     GET  /api/videos                        all recordings, status, stage outputs, review state
     POST /api/videos                        upload + register a recording (multipart "file")
     GET  /api/videos/{id}                   one recording
+    PUT  /api/videos/{id}/name              set/clear the student name shown for a recording
     PUT  /api/videos/{id}/medications       set the station medication(s); looked up in RxNorm
     POST /api/videos/{id}/process           queue the pipeline (missing stages, or from a stage)
     GET  /api/videos/{id}/transcript        diarized transcript with student/patient roles
@@ -32,6 +33,7 @@ from __future__ import annotations
 import json
 import os
 import queue
+import re
 import sqlite3
 import threading
 import traceback
@@ -48,8 +50,8 @@ from pydantic import BaseModel, Field
 import common
 from common import EXCLUDED_CRITERIA, assign_roles, load_diarized, load_rubric, read_json, write_json
 from ingestion import (
-    ALLOWED_EXTENSIONS, MAX_SIZE_BYTES, REVIEWED, STORAGE, ValidationError, get_db,
-    get_recording, ingest, list_recordings, update_status,
+    ALLOWED_EXTENSIONS, MAX_SIZE_BYTES, REVIEWED, STORAGE, ValidationError, display_name, get_db,
+    get_recording, ingest, list_recordings, set_student_name, update_status,
 )
 from pipeline import STAGES, Options, output_path, run_pipeline, stage_state
 from station_meds import load_station, set_station_medications
@@ -122,6 +124,10 @@ class ProcessIn(BaseModel):
 
 class MedicationsIn(BaseModel):
     medications: str = Field(default="", max_length=300, description='e.g. "Viberzi" or "Trulance, plecanatide"')
+
+
+class StudentNameIn(BaseModel):
+    student_name: str = Field(default="", max_length=120, description="student name shown for this recording; blank to clear")
 
 
 # ===========================================================================
@@ -197,6 +203,7 @@ def _summary(rec: dict) -> dict:
         job = dict(_jobs.get(anon_id, {}))
     return {
         **rec,
+        "name": display_name(rec),
         "stages": stage_state(anon_id),
         "ai_totals": totals,
         "station": _station_summary(anon_id),
@@ -234,12 +241,12 @@ def videos():
 
 
 @app.post("/api/videos", status_code=201)
-async def upload(file: UploadFile = File(...), medications: str = Form("")):
+async def upload(file: UploadFile = File(...), medications: str = Form(""), student_name: str = Form("")):
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in ALLOWED_EXTENSIONS:
         raise HTTPException(400, f"Unsupported file type '{suffix}'. Allowed: {sorted(ALLOWED_EXTENSIONS)}")
     UPLOAD_TMP.mkdir(parents=True, exist_ok=True)
-    tmp = UPLOAD_TMP / f"{uuid.uuid4().hex}{suffix}"      # the original filename is NOT kept
+    tmp = UPLOAD_TMP / f"{uuid.uuid4().hex}{suffix}"
     size = 0
     try:
         with tmp.open("wb") as out:
@@ -249,7 +256,7 @@ async def upload(file: UploadFile = File(...), medications: str = Form("")):
                     raise HTTPException(413, "File too large")
                 out.write(chunk)
         try:
-            rec = ingest(str(tmp))
+            rec = ingest(str(tmp), original_name=file.filename, student_name=student_name)
         except ValidationError as exc:
             raise HTTPException(400, f"Rejected: {exc}")
         except RuntimeError as exc:                          # e.g. ffprobe not installed
@@ -264,6 +271,16 @@ async def upload(file: UploadFile = File(...), medications: str = Form("")):
 @app.get("/api/videos/{anon_id}")
 def video(anon_id: str):
     return _summary(_require(anon_id))
+
+
+@app.put("/api/videos/{anon_id}/name")
+def set_name(anon_id: str, body: StudentNameIn):
+    """Set (or clear) the student name shown for a recording."""
+    try:
+        rec = set_student_name(anon_id, body.student_name)
+    except KeyError:
+        raise HTTPException(404, f"No recording {anon_id}")
+    return {"anon_id": anon_id, "student_name": rec.get("student_name"), "name": display_name(rec)}
 
 
 @app.put("/api/videos/{anon_id}/medications")
@@ -289,7 +306,8 @@ def process(anon_id: str, req: ProcessIn | None = None):
 
 @app.get("/api/videos/{anon_id}/transcript")
 def transcript(anon_id: str):
-    _require(anon_id)
+    rec = _require(anon_id)
+    name = display_name(rec)
     if output_path("diarize", anon_id).exists():
         turns = load_diarized(anon_id)["turns"]
         roles, source, confident = None, None, None
@@ -304,12 +322,12 @@ def transcript(anon_id: str):
                 roles, source, confident = assign_roles(turns)
             except ValueError as exc:
                 roles, source, confident = {}, f"unassigned: {exc}", False
-        return {"id": anon_id, "kind": "diarized", "roles": roles, "role_source": source,
+        return {"id": anon_id, "name": name, "kind": "diarized", "roles": roles, "role_source": source,
                 "role_confident": confident,
                 "turns": [{"turn": i, **t, "role": roles.get(t["speaker"])} for i, t in enumerate(turns)]}
     if output_path("transcribe", anon_id).exists():
         data = read_json(output_path("transcribe", anon_id))
-        return {"id": anon_id, "kind": "transcript", "roles": {}, "role_source": None, "role_confident": None,
+        return {"id": anon_id, "name": name, "kind": "transcript", "roles": {}, "role_source": None, "role_confident": None,
                 "turns": [{"turn": i, "speaker": None, "role": None, "start": s["start"], "end": s["end"],
                            "text": s["text"]} for i, s in enumerate(data.get("segments", []))]}
     raise HTTPException(404, "No transcript yet. Process the recording first.")
@@ -317,11 +335,12 @@ def transcript(anon_id: str):
 
 @app.get("/api/videos/{anon_id}/audio")
 def audio(anon_id: str):
-    _require(anon_id)
+    rec = _require(anon_id)
     path = AUDIO_DIR / f"{anon_id}.wav"
     if not path.exists():
         raise HTTPException(404, "No audio yet (created by the transcription stage).")
-    return FileResponse(path, media_type="audio/wav")
+    safe = re.sub(r"[^A-Za-z0-9._-]+", "_", display_name(rec)).strip("_") or anon_id
+    return FileResponse(path, media_type="audio/wav", filename=f"{safe}.wav")
 
 
 @app.get("/api/videos/{anon_id}/grade")

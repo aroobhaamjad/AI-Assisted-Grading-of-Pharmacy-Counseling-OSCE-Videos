@@ -122,24 +122,28 @@ def test_evaluate_matching_cli(client):
 
 
 def test_upload_real_media_and_duplicate(client, tmp_path):
-    media = tmp_path / "Student Name Recording.wav"          # name must NOT be stored
+    media = tmp_path / "Jane Smith Recording.wav"
     subprocess.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "sine=frequency=440:duration=2", str(media)],
                    check=True, capture_output=True)
     with media.open("rb") as f:
-        r = client.post("/api/videos", files={"file": (media.name, f, "audio/wav")})
+        r = client.post("/api/videos", data={"student_name": "Jane Smith"},
+                        files={"file": (media.name, f, "audio/wav")})
     assert r.status_code == 201, r.text
     rec = r.json()
     assert rec["anon_id"].startswith("OSCE_") and rec["status"] == "validated" and rec["format"] == "wav"
-    assert (DATA / "raw" / f"{rec['anon_id']}.wav").exists()
+    # anonymization removed: the original file name is stored and the student name is shown
+    assert rec["original_filename"] == "Jane Smith Recording.wav"
+    assert rec["student_name"] == "Jane Smith" and rec["name"] == "Jane Smith"
+    assert (DATA / "raw" / f"{rec['anon_id']}.wav").exists()      # file still stored under the internal id
     assert not any((DATA / "uploads_tmp").iterdir())             # temp copy removed
+    # editing the name, and the display-name fallback to the filename when the name is cleared
+    assert client.put(f"/api/videos/{rec['anon_id']}/name", json={"student_name": ""}).json()["name"] \
+        == "Jane Smith Recording"
     with media.open("rb") as f:
         dup = client.post("/api/videos", files={"file": (media.name, f, "audio/wav")})
     assert dup.status_code == 400 and "Duplicate" in dup.text
     bad = client.post("/api/videos", files={"file": ("x.txt", b"hello", "text/plain")})
     assert bad.status_code == 400
-    import sqlite3
-    dump = "\n".join(sqlite3.connect(DATA / "database" / "pipeline.db").iterdump())
-    assert "Student Name" not in dump
 
 
 def test_audio_extraction_creates_folders(tmp_path):
@@ -173,8 +177,8 @@ def test_export_xlsx_endpoint(client, tmp_path):
     wb = load_workbook(f)
     assert wb.sheetnames == ["Student Scores", "Criteria"]
     ws = wb["Student Scores"]
-    assert ws.cell(3, 1).value == "ID"                       # header row
-    assert any(ws.cell(row, 1).value == "OSCE_0001" for row in range(4, ws.max_row + 1))
+    assert ws.cell(3, 1).value == "Student" and ws.cell(3, 2).value == "ID"   # header row
+    assert any(ws.cell(row, 2).value == "OSCE_0001" for row in range(4, ws.max_row + 1))
 
 
 def test_export_pdf_endpoint(client):

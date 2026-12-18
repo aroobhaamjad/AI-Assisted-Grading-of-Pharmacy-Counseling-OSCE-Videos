@@ -273,4 +273,6 @@ details summary { cursor: pointer; color: var(--primary); font-size: 0.85rem; ma
 .station { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.85rem; max-width: 260px; }
 .station-edit { display: flex; align-items: center; gap: 6px; }
 .station-edit .input { width: 150px; }
+.student-name { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; max-width: 220px; }
+.student-name .strong { font-weight: 600; }
 .process-settings { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 1rem; }
