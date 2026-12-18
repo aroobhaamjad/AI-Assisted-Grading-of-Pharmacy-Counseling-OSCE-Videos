@@ -1,0 +1,995 @@
+{
+  "wer": {
+    "ref_words": 1018,
+    "hyp_words": 929,
+    "substitutions": 30,
+    "deletions": 106,
+    "insertions": 17,
+    "wer": 0.15029469548133595,
+    "errors": [
+      {
+        "type": "sub",
+        "ref_position": 5,
+        "ref": "i'm",
+        "hyp": "and"
+      },
+      {
+        "type": "sub",
+        "ref_position": 6,
+        "ref": "a",
+        "hyp": "the"
+      },
+      {
+        "type": "sub",
+        "ref_position": 53,
+        "ref": "trimethoprim",
+        "hyp": "theoprimamine"
+      },
+      {
+        "type": "del",
+        "ref_position": 55,
+        "ref": "poly",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 62,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 63,
+        "ref": "right",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 80,
+        "ref": "to",
+        "hyp": "what"
+      },
+      {
+        "type": "sub",
+        "ref_position": 81,
+        "ref": "what's",
+        "hyp": "it's"
+      },
+      {
+        "type": "sub",
+        "ref_position": 87,
+        "ref": "doxycycline",
+        "hyp": "doxacillin"
+      },
+      {
+        "type": "del",
+        "ref_position": 91,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 92,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 105,
+        "ref": "an",
+        "hyp": "out"
+      },
+      {
+        "type": "sub",
+        "ref_position": 108,
+        "ref": "medication",
+        "hyp": "medications"
+      },
+      {
+        "type": "sub",
+        "ref_position": 120,
+        "ref": "medications",
+        "hyp": "medication"
+      },
+      {
+        "type": "sub",
+        "ref_position": 124,
+        "ref": "medications",
+        "hyp": "medication"
+      },
+      {
+        "type": "del",
+        "ref_position": 134,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 136,
+        "ref": "what",
+        "hyp": "this"
+      },
+      {
+        "type": "sub",
+        "ref_position": 137,
+        "ref": "this",
+        "hyp": "medication"
+      },
+      {
+        "type": "sub",
+        "ref_position": 138,
+        "ref": "medication's",
+        "hyp": "is"
+      },
+      {
+        "type": "del",
+        "ref_position": 142,
+        "ref": "a",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 184,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 187,
+        "ref": "he",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 188,
+        "ref": "you",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 189,
+        "ref": "just",
+        "hyp": "you're"
+      },
+      {
+        "type": "del",
+        "ref_position": 199,
+        "ref": "1",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 200,
+        "ref": "time",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 213,
+        "ref": "per",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 225,
+        "ref": "should",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 229,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 238,
+        "ref": "he",
+        "hyp": "you"
+      },
+      {
+        "type": "del",
+        "ref_position": 241,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 246,
+        "ref": "there's",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 247,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 251,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 260,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 261,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 263,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 267,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 272,
+        "ref": "is",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 274,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 275,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 281,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 282,
+        "ref": "you",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 283,
+        "ref": "get",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 286,
+        "ref": "ooh",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 287,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 288,
+        "ref": "hopefully",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 289,
+        "ref": "that's",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 295,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 322,
+        "ref": "want",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 330,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 338,
+        "ref": null,
+        "hyp": "tasks"
+      },
+      {
+        "type": "ins",
+        "ref_position": 338,
+        "ref": null,
+        "hyp": "that"
+      },
+      {
+        "type": "sub",
+        "ref_position": 338,
+        "ref": "tested",
+        "hyp": "you"
+      },
+      {
+        "type": "sub",
+        "ref_position": 339,
+        "ref": "unique",
+        "hyp": "need"
+      },
+      {
+        "type": "del",
+        "ref_position": 344,
+        "ref": "it",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 356,
+        "ref": null,
+        "hyp": "um"
+      },
+      {
+        "type": "ins",
+        "ref_position": 392,
+        "ref": null,
+        "hyp": "don't"
+      },
+      {
+        "type": "sub",
+        "ref_position": 392,
+        "ref": "want",
+        "hyp": "wanna"
+      },
+      {
+        "type": "ins",
+        "ref_position": 395,
+        "ref": null,
+        "hyp": "go"
+      },
+      {
+        "type": "del",
+        "ref_position": 401,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 405,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 410,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 438,
+        "ref": null,
+        "hyp": "um"
+      },
+      {
+        "type": "ins",
+        "ref_position": 457,
+        "ref": null,
+        "hyp": "i'd"
+      },
+      {
+        "type": "sub",
+        "ref_position": 457,
+        "ref": "to",
+        "hyp": "say"
+      },
+      {
+        "type": "del",
+        "ref_position": 462,
+        "ref": "contact",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 463,
+        "ref": "him",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 464,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 465,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 478,
+        "ref": "and",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 495,
+        "ref": null,
+        "hyp": "the"
+      },
+      {
+        "type": "ins",
+        "ref_position": 497,
+        "ref": null,
+        "hyp": "it's"
+      },
+      {
+        "type": "del",
+        "ref_position": 515,
+        "ref": "take",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 548,
+        "ref": null,
+        "hyp": "um"
+      },
+      {
+        "type": "ins",
+        "ref_position": 548,
+        "ref": null,
+        "hyp": "this"
+      },
+      {
+        "type": "sub",
+        "ref_position": 548,
+        "ref": "it's",
+        "hyp": "is"
+      },
+      {
+        "type": "del",
+        "ref_position": 557,
+        "ref": "depending",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 559,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 565,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 566,
+        "ref": "the",
+        "hyp": "my"
+      },
+      {
+        "type": "del",
+        "ref_position": 584,
+        "ref": "1",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 591,
+        "ref": null,
+        "hyp": "then"
+      },
+      {
+        "type": "del",
+        "ref_position": 594,
+        "ref": "not",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 597,
+        "ref": "if",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 598,
+        "ref": "you",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 603,
+        "ref": "right",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 608,
+        "ref": null,
+        "hyp": "it"
+      },
+      {
+        "type": "del",
+        "ref_position": 611,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 632,
+        "ref": "should",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 633,
+        "ref": "i",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 642,
+        "ref": "or",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 656,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 657,
+        "ref": "and",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 658,
+        "ref": "then",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 660,
+        "ref": "put",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 661,
+        "ref": "them",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 662,
+        "ref": "in",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 663,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 669,
+        "ref": "hand",
+        "hyp": "hands"
+      },
+      {
+        "type": "sub",
+        "ref_position": 671,
+        "ref": "using",
+        "hyp": "okay"
+      },
+      {
+        "type": "sub",
+        "ref_position": 672,
+        "ref": "okay",
+        "hyp": "and"
+      },
+      {
+        "type": "del",
+        "ref_position": 698,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 699,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 700,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 701,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 722,
+        "ref": "polytrim",
+        "hyp": "polytron"
+      },
+      {
+        "type": "ins",
+        "ref_position": 726,
+        "ref": null,
+        "hyp": "i"
+      },
+      {
+        "type": "del",
+        "ref_position": 751,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 760,
+        "ref": "experience",
+        "hyp": "experiencing"
+      },
+      {
+        "type": "ins",
+        "ref_position": 763,
+        "ref": null,
+        "hyp": "eye"
+      },
+      {
+        "type": "del",
+        "ref_position": 788,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 801,
+        "ref": "just",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 802,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 804,
+        "ref": "put",
+        "hyp": "pull"
+      },
+      {
+        "type": "del",
+        "ref_position": 811,
+        "ref": "drip",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 833,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 834,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 852,
+        "ref": "not",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 853,
+        "ref": "in",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 854,
+        "ref": "the",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 855,
+        "ref": "not",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 856,
+        "ref": "in",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 857,
+        "ref": "the",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 864,
+        "ref": null,
+        "hyp": "the"
+      },
+      {
+        "type": "del",
+        "ref_position": 882,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 897,
+        "ref": "you",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 898,
+        "ref": "know",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 903,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 916,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 920,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 925,
+        "ref": null,
+        "hyp": "up"
+      },
+      {
+        "type": "del",
+        "ref_position": 928,
+        "ref": "you",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 939,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 948,
+        "ref": "you",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 949,
+        "ref": "know",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 954,
+        "ref": "hives",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 955,
+        "ref": "yeah",
+        "hyp": "in"
+      },
+      {
+        "type": "sub",
+        "ref_position": 956,
+        "ref": "yeah",
+        "hyp": "hives"
+      },
+      {
+        "type": "del",
+        "ref_position": 965,
+        "ref": "right",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 967,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 968,
+        "ref": "a",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 969,
+        "ref": "the",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 970,
+        "ref": "swelling",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 971,
+        "ref": "of",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 972,
+        "ref": "the",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 973,
+        "ref": "eyelid",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 974,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 983,
+        "ref": "i",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 984,
+        "ref": "mean",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 993,
+        "ref": "for",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 994,
+        "ref": "me",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 1011,
+        "ref": "info",
+        "hyp": "if"
+      }
+    ]
+  },
+  "wer_strict": {
+    "ref_words": 1051,
+    "hyp_words": 948,
+    "substitutions": 58,
+    "deletions": 121,
+    "insertions": 18,
+    "wer": 0.1874405328258801
+  },
+  "entities": {
+    "medications": {
+      "gold_count": 8,
+      "hyp_count": 5,
+      "true_positives": 5,
+      "precision": 1.0,
+      "recall": 0.625,
+      "f1": 0.7692307692307693,
+      "missed": {
+        "doxycycline": 1,
+        "polytrim": 1,
+        "trimethoprim": 1
+      },
+      "spurious": {},
+      "heard_as": {
+        "doxycycline": {
+          "heard": "doxacillin",
+          "similarity": 0.67
+        },
+        "polytrim": {
+          "heard": "as polytrim",
+          "similarity": 0.84
+        }
+      }
+    },
+    "dosages": {
+      "gold_count": 3,
+      "hyp_count": 3,
+      "true_positives": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "missed": {},
+      "spurious": {}
+    },
+    "frequencies": {
+      "gold_count": 6,
+      "hyp_count": 6,
+      "true_positives": 6,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "missed": {},
+      "spurious": {}
+    },
+    "terms": {
+      "gold_count": 7,
+      "hyp_count": 7,
+      "true_positives": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "missed": {},
+      "spurious": {},
+      "heard_as": {}
+    }
+  }
+}

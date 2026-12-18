@@ -1,0 +1,749 @@
+{
+  "wer": {
+    "ref_words": 894,
+    "hyp_words": 850,
+    "substitutions": 42,
+    "deletions": 57,
+    "insertions": 13,
+    "wer": 0.12527964205816555,
+    "errors": [
+      {
+        "type": "del",
+        "ref_position": 0,
+        "ref": "hi",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 1,
+        "ref": "i'm",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 2,
+        "ref": "here",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 3,
+        "ref": "to",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 4,
+        "ref": "pick",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 5,
+        "ref": "up",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 6,
+        "ref": "my",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 7,
+        "ref": "prescription",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 8,
+        "ref": "hi",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 9,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 10,
+        "ref": "great",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 11,
+        "ref": "take",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 12,
+        "ref": "a",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 13,
+        "ref": "seat",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 14,
+        "ref": "here",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 15,
+        "ref": "thanks",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 22,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 33,
+        "ref": "we",
+        "hyp": "you"
+      },
+      {
+        "type": "sub",
+        "ref_position": 39,
+        "ref": "state",
+        "hyp": "say"
+      },
+      {
+        "type": "sub",
+        "ref_position": 44,
+        "ref": "date",
+        "hyp": "be"
+      },
+      {
+        "type": "del",
+        "ref_position": 49,
+        "ref": "name",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 50,
+        "ref": "is",
+        "hyp": "name's"
+      },
+      {
+        "type": "sub",
+        "ref_position": 64,
+        "ref": "you're",
+        "hyp": "you"
+      },
+      {
+        "type": "sub",
+        "ref_position": 65,
+        "ref": "gonna",
+        "hyp": "were"
+      },
+      {
+        "type": "sub",
+        "ref_position": 66,
+        "ref": "fill",
+        "hyp": "gonna"
+      },
+      {
+        "type": "sub",
+        "ref_position": 75,
+        "ref": "trulance",
+        "hyp": "trulence"
+      },
+      {
+        "type": "del",
+        "ref_position": 77,
+        "ref": "for",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 78,
+        "ref": "my",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 79,
+        "ref": "ibs",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 86,
+        "ref": null,
+        "hyp": "true"
+      },
+      {
+        "type": "sub",
+        "ref_position": 86,
+        "ref": "trulance",
+        "hyp": "lance"
+      },
+      {
+        "type": "sub",
+        "ref_position": 106,
+        "ref": "with",
+        "hyp": "hopefully"
+      },
+      {
+        "type": "del",
+        "ref_position": 108,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 109,
+        "ref": "please",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 123,
+        "ref": null,
+        "hyp": "the"
+      },
+      {
+        "type": "sub",
+        "ref_position": 123,
+        "ref": "lisinopril",
+        "hyp": "synoprol"
+      },
+      {
+        "type": "sub",
+        "ref_position": 139,
+        "ref": "ibs",
+        "hyp": "ipf"
+      },
+      {
+        "type": "sub",
+        "ref_position": 140,
+        "ref": "no",
+        "hyp": "now"
+      },
+      {
+        "type": "sub",
+        "ref_position": 141,
+        "ref": "alright",
+        "hyp": "right"
+      },
+      {
+        "type": "ins",
+        "ref_position": 155,
+        "ref": null,
+        "hyp": "that"
+      },
+      {
+        "type": "ins",
+        "ref_position": 155,
+        "ref": null,
+        "hyp": "in"
+      },
+      {
+        "type": "sub",
+        "ref_position": 155,
+        "ref": "metamucil",
+        "hyp": "useful"
+      },
+      {
+        "type": "del",
+        "ref_position": 160,
+        "ref": "so",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 161,
+        "ref": "i",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 162,
+        "ref": "stopped",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 163,
+        "ref": "taking",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 164,
+        "ref": "it",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 165,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 166,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 167,
+        "ref": "i",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 168,
+        "ref": "see",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 208,
+        "ref": null,
+        "hyp": "you're"
+      },
+      {
+        "type": "ins",
+        "ref_position": 208,
+        "ref": null,
+        "hyp": "in"
+      },
+      {
+        "type": "sub",
+        "ref_position": 208,
+        "ref": "i've",
+        "hyp": "a"
+      },
+      {
+        "type": "sub",
+        "ref_position": 209,
+        "ref": "irritable",
+        "hyp": "bulk"
+      },
+      {
+        "type": "del",
+        "ref_position": 216,
+        "ref": "and",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 217,
+        "ref": "nothing",
+        "hyp": "yeah"
+      },
+      {
+        "type": "sub",
+        "ref_position": 218,
+        "ref": "else",
+        "hyp": "and"
+      },
+      {
+        "type": "sub",
+        "ref_position": 219,
+        "ref": "and",
+        "hyp": "like"
+      },
+      {
+        "type": "del",
+        "ref_position": 230,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 231,
+        "ref": "that's",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 232,
+        "ref": "fine",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 258,
+        "ref": null,
+        "hyp": "then"
+      },
+      {
+        "type": "sub",
+        "ref_position": 266,
+        "ref": "bloating",
+        "hyp": "floating"
+      },
+      {
+        "type": "sub",
+        "ref_position": 288,
+        "ref": "or",
+        "hyp": "and"
+      },
+      {
+        "type": "del",
+        "ref_position": 293,
+        "ref": "and",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 382,
+        "ref": "swallow",
+        "hyp": "while"
+      },
+      {
+        "type": "sub",
+        "ref_position": 385,
+        "ref": "whole",
+        "hyp": "hold"
+      },
+      {
+        "type": "ins",
+        "ref_position": 440,
+        "ref": null,
+        "hyp": "you've"
+      },
+      {
+        "type": "ins",
+        "ref_position": 442,
+        "ref": null,
+        "hyp": "your"
+      },
+      {
+        "type": "ins",
+        "ref_position": 449,
+        "ref": null,
+        "hyp": "of"
+      },
+      {
+        "type": "sub",
+        "ref_position": 449,
+        "ref": "other",
+        "hyp": "the"
+      },
+      {
+        "type": "sub",
+        "ref_position": 462,
+        "ref": "includes",
+        "hyp": "include"
+      },
+      {
+        "type": "del",
+        "ref_position": 498,
+        "ref": "about",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 499,
+        "ref": "it",
+        "hyp": "but"
+      },
+      {
+        "type": "del",
+        "ref_position": 501,
+        "ref": "there",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 502,
+        "ref": "are",
+        "hyp": "they're"
+      },
+      {
+        "type": "ins",
+        "ref_position": 541,
+        "ref": null,
+        "hyp": "just"
+      },
+      {
+        "type": "sub",
+        "ref_position": 541,
+        "ref": "discontinue",
+        "hyp": "continue"
+      },
+      {
+        "type": "sub",
+        "ref_position": 559,
+        "ref": "so",
+        "hyp": "or"
+      },
+      {
+        "type": "sub",
+        "ref_position": 572,
+        "ref": "missing",
+        "hyp": "missed"
+      },
+      {
+        "type": "sub",
+        "ref_position": 583,
+        "ref": "dose",
+        "hyp": "dosing"
+      },
+      {
+        "type": "del",
+        "ref_position": 609,
+        "ref": "so",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 615,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 654,
+        "ref": null,
+        "hyp": "it"
+      },
+      {
+        "type": "sub",
+        "ref_position": 654,
+        "ref": "that",
+        "hyp": "at"
+      },
+      {
+        "type": "sub",
+        "ref_position": 660,
+        "ref": "light",
+        "hyp": "life"
+      },
+      {
+        "type": "del",
+        "ref_position": 705,
+        "ref": "discusting",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 716,
+        "ref": null,
+        "hyp": "left"
+      },
+      {
+        "type": "sub",
+        "ref_position": 716,
+        "ref": "leftover",
+        "hyp": "over"
+      },
+      {
+        "type": "del",
+        "ref_position": 724,
+        "ref": "give",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 725,
+        "ref": "us",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 739,
+        "ref": "everything",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 740,
+        "ref": "sure",
+        "hyp": "it"
+      },
+      {
+        "type": "sub",
+        "ref_position": 749,
+        "ref": "want",
+        "hyp": "wanna"
+      },
+      {
+        "type": "sub",
+        "ref_position": 786,
+        "ref": "as",
+        "hyp": "us"
+      },
+      {
+        "type": "sub",
+        "ref_position": 825,
+        "ref": "over",
+        "hyp": "or"
+      },
+      {
+        "type": "sub",
+        "ref_position": 854,
+        "ref": "the",
+        "hyp": "but"
+      },
+      {
+        "type": "sub",
+        "ref_position": 855,
+        "ref": "note",
+        "hyp": "no"
+      },
+      {
+        "type": "sub",
+        "ref_position": 857,
+        "ref": "well",
+        "hyp": "okay"
+      },
+      {
+        "type": "del",
+        "ref_position": 870,
+        "ref": "i",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 871,
+        "ref": "don't",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 872,
+        "ref": "have",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 873,
+        "ref": "any",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 885,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 886,
+        "ref": "sure",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 888,
+        "ref": "thank",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 889,
+        "ref": "you",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 890,
+        "ref": "thank",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 891,
+        "ref": "you",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 892,
+        "ref": "next",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 893,
+        "ref": "time",
+        "hyp": null
+      }
+    ]
+  },
+  "wer_strict": {
+    "ref_words": 912,
+    "hyp_words": 866,
+    "substitutions": 65,
+    "deletions": 66,
+    "insertions": 20,
+    "wer": 0.16557017543859648
+  },
+  "entities": {
+    "medications": {
+      "gold_count": 4,
+      "hyp_count": 0,
+      "true_positives": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "missed": {
+        "lisinopril": 1,
+        "metamucil": 1,
+        "trulance": 2
+      },
+      "spurious": {},
+      "heard_as": {
+        "lisinopril": {
+          "heard": "synoprol",
+          "similarity": 0.67
+        },
+        "trulance": {
+          "heard": "true lance",
+          "similarity": 0.89
+        }
+      }
+    },
+    "dosages": {
+      "gold_count": 1,
+      "hyp_count": 1,
+      "true_positives": 1,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "missed": {},
+      "spurious": {}
+    },
+    "frequencies": {
+      "gold_count": 3,
+      "hyp_count": 3,
+      "true_positives": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "missed": {},
+      "spurious": {}
+    },
+    "terms": {
+      "gold_count": 13,
+      "hyp_count": 13,
+      "true_positives": 13,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "missed": {},
+      "spurious": {},
+      "heard_as": {}
+    }
+  }
+}

@@ -1,0 +1,1049 @@
+{
+  "wer": {
+    "ref_words": 923,
+    "hyp_words": 865,
+    "substitutions": 65,
+    "deletions": 76,
+    "insertions": 18,
+    "wer": 0.1722643553629469,
+    "errors": [
+      {
+        "type": "sub",
+        "ref_position": 4,
+        "ref": "lizy",
+        "hyp": "lizzie"
+      },
+      {
+        "type": "del",
+        "ref_position": 9,
+        "ref": "lizy",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 10,
+        "ref": "hi",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 11,
+        "ref": "i'm",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 12,
+        "ref": "a",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 13,
+        "ref": "student",
+        "hyp": "lizzie"
+      },
+      {
+        "type": "sub",
+        "ref_position": 18,
+        "ref": "lizy",
+        "hyp": "lizzie"
+      },
+      {
+        "type": "sub",
+        "ref_position": 24,
+        "ref": "touro",
+        "hyp": "total"
+      },
+      {
+        "type": "del",
+        "ref_position": 33,
+        "ref": "well",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 34,
+        "ref": "i'm",
+        "hyp": "i"
+      },
+      {
+        "type": "sub",
+        "ref_position": 35,
+        "ref": "here",
+        "hyp": "need"
+      },
+      {
+        "type": "del",
+        "ref_position": 40,
+        "ref": "prescription",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 41,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 48,
+        "ref": "this",
+        "hyp": "if"
+      },
+      {
+        "type": "sub",
+        "ref_position": 51,
+        "ref": "it's",
+        "hyp": "is"
+      },
+      {
+        "type": "del",
+        "ref_position": 58,
+        "ref": "someone",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 59,
+        "ref": "else",
+        "hyp": "something"
+      },
+      {
+        "type": "del",
+        "ref_position": 61,
+        "ref": "it's",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 62,
+        "ref": "for",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 63,
+        "ref": "me",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 69,
+        "ref": null,
+        "hyp": "a"
+      },
+      {
+        "type": "del",
+        "ref_position": 73,
+        "ref": "have",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 79,
+        "ref": "of",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 80,
+        "ref": "birth",
+        "hyp": "apart"
+      },
+      {
+        "type": "sub",
+        "ref_position": 91,
+        "ref": "well",
+        "hyp": "i"
+      },
+      {
+        "type": "sub",
+        "ref_position": 92,
+        "ref": "i'm",
+        "hyp": "want"
+      },
+      {
+        "type": "sub",
+        "ref_position": 93,
+        "ref": "here",
+        "hyp": "you"
+      },
+      {
+        "type": "ins",
+        "ref_position": 108,
+        "ref": null,
+        "hyp": "the"
+      },
+      {
+        "type": "sub",
+        "ref_position": 117,
+        "ref": "the",
+        "hyp": "their"
+      },
+      {
+        "type": "sub",
+        "ref_position": 128,
+        "ref": "i'm",
+        "hyp": "are"
+      },
+      {
+        "type": "sub",
+        "ref_position": 129,
+        "ref": "having",
+        "hyp": "happening"
+      },
+      {
+        "type": "del",
+        "ref_position": 131,
+        "ref": "my",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 136,
+        "ref": "this",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 144,
+        "ref": "prednisone",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 145,
+        "ref": "prednisone",
+        "hyp": "pridinosone"
+      },
+      {
+        "type": "sub",
+        "ref_position": 152,
+        "ref": "pred",
+        "hyp": "prid4"
+      },
+      {
+        "type": "sub",
+        "ref_position": 153,
+        "ref": "forte",
+        "hyp": "d"
+      },
+      {
+        "type": "ins",
+        "ref_position": 158,
+        "ref": null,
+        "hyp": "to"
+      },
+      {
+        "type": "sub",
+        "ref_position": 158,
+        "ref": "for",
+        "hyp": "4"
+      },
+      {
+        "type": "ins",
+        "ref_position": 167,
+        "ref": null,
+        "hyp": "to"
+      },
+      {
+        "type": "sub",
+        "ref_position": 167,
+        "ref": "for",
+        "hyp": "4"
+      },
+      {
+        "type": "sub",
+        "ref_position": 181,
+        "ref": "body",
+        "hyp": "boarding"
+      },
+      {
+        "type": "del",
+        "ref_position": 209,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 216,
+        "ref": null,
+        "hyp": "a"
+      },
+      {
+        "type": "sub",
+        "ref_position": 222,
+        "ref": "drop",
+        "hyp": "drugs"
+      },
+      {
+        "type": "del",
+        "ref_position": 229,
+        "ref": "twice",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 230,
+        "ref": "a",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 231,
+        "ref": "day",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 237,
+        "ref": null,
+        "hyp": "i"
+      },
+      {
+        "type": "sub",
+        "ref_position": 237,
+        "ref": "i'm",
+        "hyp": "wanna"
+      },
+      {
+        "type": "sub",
+        "ref_position": 238,
+        "ref": "allergic",
+        "hyp": "learn"
+      },
+      {
+        "type": "ins",
+        "ref_position": 240,
+        "ref": null,
+        "hyp": "sell"
+      },
+      {
+        "type": "sub",
+        "ref_position": 240,
+        "ref": "celecoxib",
+        "hyp": "a"
+      },
+      {
+        "type": "sub",
+        "ref_position": 241,
+        "ref": "yeah",
+        "hyp": "carcass"
+      },
+      {
+        "type": "sub",
+        "ref_position": 244,
+        "ref": "keflex",
+        "hyp": "careflex"
+      },
+      {
+        "type": "sub",
+        "ref_position": 251,
+        "ref": "fine",
+        "hyp": "funny"
+      },
+      {
+        "type": "ins",
+        "ref_position": 262,
+        "ref": null,
+        "hyp": "yeah"
+      },
+      {
+        "type": "sub",
+        "ref_position": 262,
+        "ref": "no",
+        "hyp": "okay"
+      },
+      {
+        "type": "sub",
+        "ref_position": 277,
+        "ref": "gave",
+        "hyp": "a"
+      },
+      {
+        "type": "ins",
+        "ref_position": 279,
+        "ref": null,
+        "hyp": "order"
+      },
+      {
+        "type": "sub",
+        "ref_position": 279,
+        "ref": "ordering",
+        "hyp": "any"
+      },
+      {
+        "type": "ins",
+        "ref_position": 290,
+        "ref": null,
+        "hyp": "yeah"
+      },
+      {
+        "type": "del",
+        "ref_position": 296,
+        "ref": "did",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 297,
+        "ref": "doctor",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 321,
+        "ref": "this",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 332,
+        "ref": "the",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 336,
+        "ref": "the",
+        "hyp": "this"
+      },
+      {
+        "type": "del",
+        "ref_position": 344,
+        "ref": "in",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 345,
+        "ref": "my",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 346,
+        "ref": "eye",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 348,
+        "ref": "that's",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 362,
+        "ref": "1",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 363,
+        "ref": "or",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 364,
+        "ref": "2",
+        "hyp": "102"
+      },
+      {
+        "type": "del",
+        "ref_position": 366,
+        "ref": "twice",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 367,
+        "ref": "a",
+        "hyp": "to"
+      },
+      {
+        "type": "sub",
+        "ref_position": 368,
+        "ref": "day",
+        "hyp": "acetate"
+      },
+      {
+        "type": "sub",
+        "ref_position": 376,
+        "ref": "that's",
+        "hyp": "there's"
+      },
+      {
+        "type": "del",
+        "ref_position": 380,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 381,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 383,
+        "ref": "if",
+        "hyp": "according"
+      },
+      {
+        "type": "sub",
+        "ref_position": 384,
+        "ref": "according",
+        "hyp": "to"
+      },
+      {
+        "type": "del",
+        "ref_position": 392,
+        "ref": "days",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 398,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 412,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 430,
+        "ref": "blurred",
+        "hyp": "blood"
+      },
+      {
+        "type": "del",
+        "ref_position": 461,
+        "ref": "call",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 465,
+        "ref": "a",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 470,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 477,
+        "ref": "alright",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 479,
+        "ref": "if",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 480,
+        "ref": "if",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 498,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 500,
+        "ref": "if",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 501,
+        "ref": "you've",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 523,
+        "ref": "steroid",
+        "hyp": "steroids"
+      },
+      {
+        "type": "sub",
+        "ref_position": 532,
+        "ref": "you",
+        "hyp": "you're"
+      },
+      {
+        "type": "del",
+        "ref_position": 543,
+        "ref": "a",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 548,
+        "ref": null,
+        "hyp": "a"
+      },
+      {
+        "type": "ins",
+        "ref_position": 550,
+        "ref": null,
+        "hyp": "a"
+      },
+      {
+        "type": "sub",
+        "ref_position": 550,
+        "ref": "diclofenac",
+        "hyp": "dyclophenac"
+      },
+      {
+        "type": "sub",
+        "ref_position": 556,
+        "ref": "diclofenac",
+        "hyp": "a"
+      },
+      {
+        "type": "sub",
+        "ref_position": 557,
+        "ref": "ketorolac",
+        "hyp": "dyclophenac"
+      },
+      {
+        "type": "sub",
+        "ref_position": 558,
+        "ref": "and",
+        "hyp": "catarolac"
+      },
+      {
+        "type": "sub",
+        "ref_position": 559,
+        "ref": "then",
+        "hyp": "and"
+      },
+      {
+        "type": "sub",
+        "ref_position": 588,
+        "ref": "it's",
+        "hyp": "it"
+      },
+      {
+        "type": "ins",
+        "ref_position": 591,
+        "ref": null,
+        "hyp": "some"
+      },
+      {
+        "type": "sub",
+        "ref_position": 591,
+        "ref": "sometime",
+        "hyp": "time"
+      },
+      {
+        "type": "sub",
+        "ref_position": 600,
+        "ref": "wear",
+        "hyp": "wearing"
+      },
+      {
+        "type": "sub",
+        "ref_position": 601,
+        "ref": "any",
+        "hyp": "a"
+      },
+      {
+        "type": "ins",
+        "ref_position": 609,
+        "ref": null,
+        "hyp": "i'm"
+      },
+      {
+        "type": "sub",
+        "ref_position": 609,
+        "ref": "instilling",
+        "hyp": "installing"
+      },
+      {
+        "type": "del",
+        "ref_position": 615,
+        "ref": "you",
+        "hyp": null
+      },
+      {
+        "type": "ins",
+        "ref_position": 621,
+        "ref": null,
+        "hyp": "and"
+      },
+      {
+        "type": "del",
+        "ref_position": 629,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 630,
+        "ref": "then",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 640,
+        "ref": "1",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 648,
+        "ref": "are",
+        "hyp": "you're"
+      },
+      {
+        "type": "del",
+        "ref_position": 650,
+        "ref": "a",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 653,
+        "ref": "the",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 655,
+        "ref": "a",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 660,
+        "ref": "a",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 662,
+        "ref": "that",
+        "hyp": "it"
+      },
+      {
+        "type": "sub",
+        "ref_position": 688,
+        "ref": "okay",
+        "hyp": "right"
+      },
+      {
+        "type": "del",
+        "ref_position": 700,
+        "ref": "like",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 706,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 707,
+        "ref": "intervally",
+        "hyp": "interval"
+      },
+      {
+        "type": "del",
+        "ref_position": 709,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 711,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 733,
+        "ref": "your",
+        "hyp": "with"
+      },
+      {
+        "type": "sub",
+        "ref_position": 734,
+        "ref": "daily",
+        "hyp": "any"
+      },
+      {
+        "type": "del",
+        "ref_position": 745,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 746,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 747,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 748,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 753,
+        "ref": "a",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 766,
+        "ref": "missed",
+        "hyp": "miss"
+      },
+      {
+        "type": "ins",
+        "ref_position": 774,
+        "ref": null,
+        "hyp": "remove"
+      },
+      {
+        "type": "ins",
+        "ref_position": 774,
+        "ref": null,
+        "hyp": "it"
+      },
+      {
+        "type": "sub",
+        "ref_position": 774,
+        "ref": "remember",
+        "hyp": "i'll"
+      },
+      {
+        "type": "sub",
+        "ref_position": 775,
+        "ref": "add",
+        "hyp": "do"
+      },
+      {
+        "type": "del",
+        "ref_position": 789,
+        "ref": "oh",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 790,
+        "ref": "okay",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 797,
+        "ref": "question",
+        "hyp": "caution"
+      },
+      {
+        "type": "del",
+        "ref_position": 800,
+        "ref": "no",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 804,
+        "ref": "no",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 824,
+        "ref": "talk",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 825,
+        "ref": "to",
+        "hyp": "doctor"
+      },
+      {
+        "type": "ins",
+        "ref_position": 853,
+        "ref": null,
+        "hyp": "and"
+      },
+      {
+        "type": "del",
+        "ref_position": 870,
+        "ref": "do",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 873,
+        "ref": "you",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 874,
+        "ref": "said",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 875,
+        "ref": "it's",
+        "hyp": "says"
+      },
+      {
+        "type": "del",
+        "ref_position": 892,
+        "ref": "that's",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 893,
+        "ref": "good",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 894,
+        "ref": "yeah",
+        "hyp": null
+      },
+      {
+        "type": "sub",
+        "ref_position": 910,
+        "ref": "talk",
+        "hyp": "drop"
+      },
+      {
+        "type": "del",
+        "ref_position": 919,
+        "ref": "thank",
+        "hyp": null
+      },
+      {
+        "type": "del",
+        "ref_position": 920,
+        "ref": "you",
+        "hyp": null
+      }
+    ]
+  },
+  "wer_strict": {
+    "ref_words": 959,
+    "hyp_words": 892,
+    "substitutions": 77,
+    "deletions": 87,
+    "insertions": 20,
+    "wer": 0.19186652763295098
+  },
+  "entities": {
+    "medications": {
+      "gold_count": 5,
+      "hyp_count": 0,
+      "true_positives": 0,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "missed": {
+        "diclofenac": 2,
+        "pred forte": 1,
+        "prednisone": 2
+      },
+      "spurious": {},
+      "heard_as": {
+        "diclofenac": {
+          "heard": "dyclophenac",
+          "similarity": 0.76
+        },
+        "pred forte": {
+          "heard": "used for",
+          "similarity": 0.67
+        },
+        "prednisone": {
+          "heard": "pridinosone",
+          "similarity": 0.76
+        }
+      }
+    },
+    "dosages": {
+      "gold_count": 4,
+      "hyp_count": 3,
+      "true_positives": 2,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285715,
+      "missed": {
+        "2 drop": 2
+      },
+      "spurious": {
+        "102 drop": 1
+      }
+    },
+    "frequencies": {
+      "gold_count": 4,
+      "hyp_count": 1,
+      "true_positives": 1,
+      "precision": 1.0,
+      "recall": 0.25,
+      "f1": 0.4,
+      "missed": {
+        "2x/day": 2,
+        "1x/day": 1
+      },
+      "spurious": {}
+    },
+    "terms": {
+      "gold_count": 14,
+      "hyp_count": 13,
+      "true_positives": 13,
+      "precision": 1.0,
+      "recall": 0.9285714285714286,
+      "f1": 0.962962962962963,
+      "missed": {
+        "allergic": 1
+      },
+      "spurious": {},
+      "heard_as": {
+        "allergic": {
+          "heard": "allergies",
+          "similarity": 0.82
+        }
+      }
+    }
+  }
+}

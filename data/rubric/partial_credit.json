@@ -1,0 +1,5 @@
+{
+  "_note": "One point per component. Number of components must equal the line's max points. Add a line here only with components the instructor agrees on.",
+  "C11": ["brand name", "generic name"],
+  "C13": ["dosage", "dosage form", "route of administration"]
+}
