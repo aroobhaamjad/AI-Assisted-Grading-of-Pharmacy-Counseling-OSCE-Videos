@@ -193,7 +193,7 @@ defined. **C17, C19 and C20 (2 points each) are still all-or-nothing** until the
 are agreed with the instructor and added, e.g. `"C17": ["<component 1>", "<component 2>"]`.
 After adding, re-run from `extract` (or at least from `match`) for the change to apply.
 
-## Important limits (say these in the demo)
+## Important limits 
 
 - Thresholds (`TOP_K=5`, `MIN_SIMILARITY=0.25`) and the embedding model are untuned starting values.
 - The grader's _confidence_ is a heuristic (model self-rating lowered by verification problems), not a
