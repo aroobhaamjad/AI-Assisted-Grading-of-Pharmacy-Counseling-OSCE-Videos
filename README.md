@@ -16,15 +16,15 @@ Video/audio → Ingestion → FFmpeg audio → WhisperX transcript → Speaker d
 
 **Recordings dashboard** — upload recordings, track pipeline progress, and export all scores to Excel/PDF.
 
-![Recordings dashboard](documents\Dashboard.png)
+![Recordings dashboard](documents/Dashboard.png)
 
 **Pipeline status** — each recording moves through Transcribe → Speakers → Extract → Match → Grade, with an AI score and review status.
 
-![Recordings list and pipeline status](documents\Pipeline_Page.png)
+![Recordings list and pipeline status](documents/Pipeline_Page.png)
 
 **Instructor review** — every criterion shows the AI suggestion, the supporting student quote and timestamp, a confidence level, and written feedback; the instructor adjusts and finalizes.
 
-![Instructor review screen](documents\Review_Page.png)
+![Instructor review screen](documents/Review_Page.png)
 
 ## Project layout
 
