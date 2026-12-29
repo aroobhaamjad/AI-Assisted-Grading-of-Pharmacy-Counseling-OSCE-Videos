@@ -26,6 +26,10 @@ Video/audio → Ingestion → FFmpeg audio → WhisperX transcript → Speaker d
 
 ![Instructor review screen](documents/Review_Page.png)
 
+**Session page** — every saved session can be viewed, updated, renamed and deleted for future use and to clear the dashboard for the next cohort of students.
+
+![Session review screen](documents/Session_Page.png)
+
 ## Project layout
 
 | File                            | Stage                                                                                                            | Output                                                             |
@@ -50,6 +54,9 @@ Video/audio → Ingestion → FFmpeg audio → WhisperX transcript → Speaker d
 
 Configuration files (in `data/`, versioned): `data/rubric/rubric.json`,
 `data/rubric/partial_credit.json`, `data/glossary/medications.json`; plus `lexicon.json` in the project root.
+
+Saved sessions: `data/sessions/<name>/` (a full copy of a session — database, recordings and results)
+and `data/current_session.json` (which saved session the live data was opened from).
 
 ## Setup (Windows, once)
 
@@ -88,7 +95,14 @@ whether the app can reach it.)
    not score it) in the bar at the bottom, then **Publish final grade**. Every saved version and every
    changed score is logged (`GET /api/videos/{id}/review/history`).
 3. **Evaluation**: shows every metric file in `data/evaluations`; **Recompute** refreshes the AI-vs-instructor agreement.
-
+4. **Sessions**: on the Recordings page, **Delete** removes a single recording and its results.
+   **Start new session** saves the current recordings (optionally) and clears the screen for the next
+   group. Saved sessions appear under the new **Saved sessions** tab, where you can view their scores
+   read-only, reopen one (which auto-saves the current session first), **rename** it (e.g. "Fall 2023"),
+   or **delete** it. If you reopen a saved session, starting a new one lets you _update that same save_
+   instead of making a duplicate. Clearing never removes your rubric, medications, evaluations, or
+   saved sessions.
+   
 On the **Recordings** page, **Export all student scores → Excel / PDF** downloads one file with every
 recording's scores, laid out like the instructor's scoring sheet (one row per recording, one column per
 criterion, plus a total). The exported score is the instructor's reviewed grade where a review exists,
