@@ -20,9 +20,18 @@ Endpoints (architecture document, section 7.1, plus what the review UI needs):
     GET  /api/videos/{id}/review            latest saved instructor review (or null)
     POST /api/videos/{id}/review            save a draft or FINAL instructor review
     GET  /api/videos/{id}/review/history    every saved version of the review (audit log)
+    DELETE /api/videos/{id}                 delete one recording and everything it produced
     GET  /api/evaluation/results            every evaluation file in data/evaluations
     POST /api/evaluation/grading            recompute AI-vs-instructor agreement
     GET  /api/export/scores?format=xlsx|pdf download all student scores (instructor-sheet layout)
+    GET  /api/sessions                      saved grading sessions (newest first)
+    GET  /api/sessions/{name}               one saved session with its recordings + scores (read-only)
+    POST /api/sessions/archive              save a copy of the current session (keeps it in place)
+    POST /api/sessions/{name}/restore       open a saved session as the current one (auto-saves first)
+    PUT  /api/sessions/{name}/rename        rename a saved session (e.g. 'Fall 2023')
+    DELETE /api/sessions/{name}             delete a saved session permanently
+    GET  /api/session/current               which saved session (if any) the live data came from
+    POST /api/session/reset                 start a new session (optionally save/update first, then clear)
 
 PRIVACY / SECURITY: this is a LOCAL prototype. It listens on 127.0.0.1 only and has no login.
 Before it is put on a network or the internet it needs authentication, HTTPS and
@@ -50,8 +59,10 @@ from pydantic import BaseModel, Field
 import common
 from common import EXCLUDED_CRITERIA, assign_roles, load_diarized, load_rubric, read_json, write_json
 from ingestion import (
-    ALLOWED_EXTENSIONS, MAX_SIZE_BYTES, REVIEWED, STORAGE, ValidationError, display_name, get_db,
-    get_recording, ingest, list_recordings, set_student_name, update_status,
+    ALLOWED_EXTENSIONS, MAX_SIZE_BYTES, REVIEWED, STORAGE, ValidationError, archive_session,
+    clear_all_recordings, current_session, delete_recording, delete_session, display_name, get_db,
+    get_recording, ingest, list_recordings, list_sessions, rename_session, restore_session,
+    session_detail, set_student_name, update_status,
 )
 from pipeline import STAGES, Options, output_path, run_pipeline, stage_state
 from station_meds import load_station, set_station_medications
@@ -130,6 +141,23 @@ class StudentNameIn(BaseModel):
     student_name: str = Field(default="", max_length=120, description="student name shown for this recording; blank to clear")
 
 
+class ArchiveIn(BaseModel):
+    name: str = Field(default="", max_length=80, description="a name for the saved session; blank uses a timestamp")
+    overwrite: bool = Field(default=False, description="replace an existing save of the same name instead of making a new copy")
+
+
+class ResetIn(BaseModel):
+    archive: bool = Field(default=False, description="save the current session before clearing it")
+    name: str = Field(default="", max_length=80, description="name for the saved session when archive is true")
+    update_existing: bool = Field(
+        default=False,
+        description="when the live session was opened from a saved one, update that save in place instead of making a new copy")
+
+
+class RenameIn(BaseModel):
+    name: str = Field(min_length=1, max_length=80, description="new name for the saved session, e.g. 'Fall 2023'")
+
+
 # ===========================================================================
 # Background jobs: ONE worker, so two CPU-heavy pipelines never run at the same time
 # ===========================================================================
@@ -171,6 +199,14 @@ def _require(anon_id: str) -> dict:
         return get_recording(anon_id)
     except KeyError:
         raise HTTPException(404, f"No recording {anon_id}")
+
+
+def _busy() -> bool:
+    """True while the pipeline worker has anything queued or running."""
+    if _queue.qsize() > 0:
+        return True
+    with _jobs_lock:
+        return any(j.get("state") in ("queued", "running") for j in _jobs.values())
 
 
 def _latest_review(anon_id: str) -> dict | None:
@@ -477,6 +513,107 @@ def export_all_scores(format: Literal["xlsx", "pdf"] = "xlsx"):
         raise HTTPException(501, f"{format.upper()} export is unavailable: {exc}. "
                                  f"Install the reporting dependencies (pip install -r requirements.txt).")
     return FileResponse(path, media_type=media, filename=path.name)
+
+
+# ===========================================================================
+# Session management: delete a recording, save a session, start a new session
+# ===========================================================================
+@app.delete("/api/videos/{anon_id}")
+def delete_video(anon_id: str):
+    """Delete one recording and everything it produced (files + AI results + saved grade)."""
+    _require(anon_id)
+    with _jobs_lock:
+        state = _jobs.get(anon_id, {}).get("state")
+    if state in ("queued", "running"):
+        raise HTTPException(409, f"{anon_id} is still processing. Wait for it to finish, then delete it.")
+    info = delete_recording(anon_id)
+    with _jobs_lock:
+        _jobs.pop(anon_id, None)
+    return {"deleted": anon_id, **info}
+
+
+@app.get("/api/sessions")
+def sessions():
+    """Saved grading sessions, newest first."""
+    return list_sessions()
+
+
+@app.get("/api/sessions/{name}")
+def session(name: str):
+    """One saved session with its recordings and scores (read-only)."""
+    try:
+        return session_detail(name)
+    except KeyError:
+        raise HTTPException(404, f"No saved session '{name}'")
+
+
+@app.get("/api/session/current")
+def current():
+    """Which saved session, if any, the live data was opened from (so the UI can offer to
+    update it rather than save a new copy)."""
+    return {"name": current_session()}
+
+
+@app.post("/api/sessions/archive")
+def archive(body: ArchiveIn):
+    """Save a copy of the current grading session (keeps everything in place)."""
+    name = body.name
+    if body.overwrite and not name:          # 'update' with no name -> update the linked save
+        name = current_session() or ""
+    return archive_session(name, overwrite=body.overwrite)
+
+
+@app.post("/api/sessions/{name}/restore")
+def restore(name: str):
+    """Load a saved session back as the current session (the current one is auto-saved first)."""
+    if _busy():
+        raise HTTPException(409, "A recording is still processing. Wait for it to finish, then open a saved session.")
+    try:
+        result = restore_session(name)
+    except KeyError:
+        raise HTTPException(404, f"No saved session '{name}'")
+    with _jobs_lock:
+        _jobs.clear()
+    return result
+
+
+@app.put("/api/sessions/{name}/rename")
+def rename(name: str, body: RenameIn):
+    """Rename a saved session, e.g. to 'Fall 2023'."""
+    try:
+        return rename_session(name, body.name)
+    except KeyError:
+        raise HTTPException(404, f"No saved session '{name}'")
+    except ValueError as exc:
+        raise HTTPException(409, str(exc))
+
+
+@app.delete("/api/sessions/{name}")
+def remove_session(name: str):
+    """Delete a saved session permanently."""
+    try:
+        return delete_session(name)
+    except KeyError:
+        raise HTTPException(404, f"No saved session '{name}'")
+
+
+@app.post("/api/session/reset")
+def reset_session(body: ResetIn):
+    """Start a new grading session: optionally save the current one first, then clear the
+    screen (deletes all recordings and their files; reference data and saved sessions stay)."""
+    if _busy():
+        raise HTTPException(409, "A recording is still processing. Wait for it to finish, then start a new session.")
+    archived = None
+    if body.archive:
+        origin = current_session()
+        if body.update_existing and origin:          # update the saved session it was opened from
+            archived = archive_session(origin, overwrite=True)
+        else:                                         # save as a new session
+            archived = archive_session(body.name)
+    result = clear_all_recordings()
+    with _jobs_lock:
+        _jobs.clear()
+    return {"cleared": result["cleared"], "archived": archived}
 
 
 # ===========================================================================

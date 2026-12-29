@@ -186,3 +186,87 @@ def test_export_pdf_endpoint(client):
     assert r.status_code == 200
     assert r.headers["content-type"] == "application/pdf"
     assert r.content[:4] == b"%PDF"
+
+
+# ---------------------------------------------------------------------------
+# Session management: delete a recording, save a session, start a new session.
+# (test_reset_session_clears_everything empties the data folder, so it runs last.)
+# ---------------------------------------------------------------------------
+def test_delete_recording(client):
+    with ingestion.get_db() as conn:
+        conn.execute("INSERT INTO recordings (anon_id, sha256, format, duration_sec, has_video,"
+                     " size_bytes, status, created_at, updated_at)"
+                     " VALUES ('OSCE_0002','sha-del','mp4',5,1,1,'validated','t','t')")
+    (DATA / "raw").mkdir(parents=True, exist_ok=True)
+    (DATA / "raw" / "OSCE_0002.mp4").write_text("x")
+    (DATA / "results").mkdir(parents=True, exist_ok=True)
+    (DATA / "results" / "OSCE_0002.json").write_text("{}")
+
+    r = client.delete("/api/videos/OSCE_0002")
+    assert r.status_code == 200 and r.json()["deleted"] == "OSCE_0002"
+    ids = [v["anon_id"] for v in client.get("/api/videos").json()]
+    assert "OSCE_0002" not in ids and "OSCE_0001" in ids      # the other recording is untouched
+    assert not (DATA / "raw" / "OSCE_0002.mp4").exists()
+    assert client.delete("/api/videos/OSCE_0002").status_code == 404   # already gone
+
+
+def test_archive_session_endpoint(client):
+    r = client.post("/api/sessions/archive", json={"name": "unit-test-save"})
+    assert r.status_code == 200
+    meta = r.json()
+    assert meta["count"] >= 1 and meta["name"]
+    assert meta["name"] in [s["name"] for s in client.get("/api/sessions").json()]
+    assert any(v["anon_id"] == "OSCE_0001" for v in client.get("/api/videos").json())   # not cleared
+
+
+def test_reset_session_clears_everything(client):
+    before = len(client.get("/api/videos").json())
+    assert before >= 1
+    r = client.post("/api/session/reset", json={"archive": True, "name": "before-reset"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["cleared"] == before and body["archived"]["name"]
+    assert client.get("/api/videos").json() == []            # screen is now empty
+    assert any(s["name"] == body["archived"]["name"] for s in client.get("/api/sessions").json())
+
+
+def test_saved_session_endpoints(client):
+    # runs after the reset test; at least one saved session exists by now
+    names = [s["name"] for s in client.get("/api/sessions").json()]
+    assert names
+    target = names[0]
+
+    detail = client.get(f"/api/sessions/{target}").json()      # read-only view
+    assert detail["name"] == target and "recordings" in detail
+
+    r = client.put(f"/api/sessions/{target}/rename", json={"name": "Fall2023"})
+    assert r.status_code == 200 and r.json()["name"] == "Fall2023"
+    assert "Fall2023" in [s["name"] for s in client.get("/api/sessions").json()]
+
+    r = client.post("/api/sessions/Fall2023/restore")          # load it back as the live session
+    assert r.status_code == 200
+
+    r = client.delete("/api/sessions/Fall2023")                # remove the saved copy
+    assert r.status_code == 200
+    assert "Fall2023" not in [s["name"] for s in client.get("/api/sessions").json()]
+
+    assert client.get("/api/sessions/does-not-exist").status_code == 404
+
+
+def test_update_saved_session_flow(client):
+    # live has recordings restored by the previous test; save them as a named session
+    r = client.post("/api/sessions/archive", json={"name": "update-flow"})
+    assert r.status_code == 200
+    assert client.get("/api/session/current").json()["name"] == "update-flow"  # now linked
+
+    before = sum(s["name"] == "update-flow" for s in client.get("/api/sessions").json())
+    assert before == 1
+
+    # start a new session, choosing to UPDATE the linked save rather than make a new copy
+    r = client.post("/api/session/reset", json={"archive": True, "update_existing": True})
+    assert r.status_code == 200 and r.json()["archived"]["name"] == "update-flow"
+
+    after = sum(s["name"] == "update-flow" for s in client.get("/api/sessions").json())
+    assert after == 1                                        # updated in place, not duplicated
+    assert client.get("/api/videos").json() == []           # screen cleared
+    assert client.get("/api/session/current").json()["name"] is None   # fresh session, unlinked

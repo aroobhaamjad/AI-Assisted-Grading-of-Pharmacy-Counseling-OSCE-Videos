@@ -83,10 +83,13 @@ function StudentCell({ rec, onSaved }) {
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && save()}
         />
-        <button className="btn secondary" disabled={busy} onClick={save}>
+        <button className="btn secondary small" disabled={busy} onClick={save}>
           Save
         </button>
-        <button className="link small" onClick={() => setEditing(false)}>
+        <button
+          className="btn secondary small"
+          onClick={() => setEditing(false)}
+        >
           Cancel
         </button>
       </div>
@@ -147,10 +150,13 @@ function StationCell({ rec, onSaved }) {
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && save()}
         />
-        <button className="btn secondary" disabled={busy} onClick={save}>
+        <button className="btn secondary small" disabled={busy} onClick={save}>
           Save
         </button>
-        <button className="link small" onClick={() => setEditing(false)}>
+        <button
+          className="btn secondary small"
+          onClick={() => setEditing(false)}
+        >
           Cancel
         </button>
       </div>
@@ -304,6 +310,12 @@ export default function Recordings() {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState(null);
   const [rerun, setRerun] = useState({});
+  const [resetOpen, setResetOpen] = useState(false);
+  const [saveFirst, setSaveFirst] = useState(true);
+  const [saveMode, setSaveMode] = useState("update"); // "update" an opened session, or "new"
+  const [sessionName, setSessionName] = useState("");
+  const [origin, setOrigin] = useState(null); // saved session the live data was opened from
+  const [resetBusy, setResetBusy] = useState(false);
   const [vocab, setVocab] = useState(() => {
     try {
       return localStorage.getItem("osce.vocab") || "";
@@ -328,6 +340,10 @@ export default function Recordings() {
         setError(null);
       })
       .catch((e) => setError(e.message));
+    api
+      .currentSession()
+      .then((d) => setOrigin(d.name))
+      .catch(() => setOrigin(null));
   }, []);
 
   useEffect(() => {
@@ -373,6 +389,67 @@ export default function Recordings() {
     a.remove();
   };
 
+  const removeRecording = async (r) => {
+    if (
+      !window.confirm(
+        `Delete “${r.name}” (${r.anon_id})?\n\n` +
+          `This permanently removes the recording, its AI results and any saved grade. ` +
+          `This cannot be undone.`,
+      )
+    )
+      return;
+    try {
+      await api.deleteVideo(r.anon_id);
+      load();
+    } catch (e) {
+      alert(e.message);
+    }
+  };
+
+  const updating = saveFirst && !!origin && saveMode === "update";
+  const savingNew = saveFirst && !updating;
+
+  const startNewSession = async () => {
+    const n = rows?.length ?? 0;
+    let message;
+    if (updating) {
+      message =
+        `Update the saved session “${origin}” with the current ${n} recording(s), ` +
+        `then clear the screen to start a new session?`;
+    } else if (savingNew) {
+      message =
+        `Save the current ${n} recording(s)${sessionName ? ` as “${sessionName}”` : ""}, ` +
+        `then clear the screen to start a new session?`;
+    } else {
+      message =
+        `Permanently delete all ${n} recording(s) and their grades to start a new session?\n\n` +
+        `This cannot be undone. Turn on “Save this session first” if you want to keep them.`;
+    }
+    if (!window.confirm(message)) return;
+    setResetBusy(true);
+    try {
+      const res = await api.resetSession({
+        archive: saveFirst,
+        update_existing: updating,
+        name: savingNew ? sessionName : "",
+      });
+      setResetOpen(false);
+      setSessionName("");
+      setSaveMode("update");
+      load();
+      alert(
+        res.archived
+          ? `${updating ? "Updated" : "Saved as"} “${res.archived.name}”. ` +
+              `Cleared ${res.cleared} recording(s) — ready for a new session.`
+          : `Cleared ${res.cleared} recording(s) — ready for a new session.`,
+      );
+    } catch (e) {
+      alert(e.message);
+    } finally {
+      setResetBusy(false);
+    }
+  };
+
   return (
     <div className="page">
       <div className="page-head">
@@ -409,9 +486,117 @@ export default function Recordings() {
             >
               PDF
             </button>
+            <button
+              className="btn secondary"
+              disabled={!rows || rows.length === 0 || active}
+              title={
+                active
+                  ? "Wait for processing to finish"
+                  : "Save and/or clear this session to start a new one"
+              }
+              onClick={() => setResetOpen((v) => !v)}
+            >
+              Start new session
+            </button>
           </div>
         </div>
       </div>
+
+      {resetOpen && (
+        <div className="card session-panel">
+          <div className="session-panel-head">
+            <strong>Start a new grading session</strong>
+            <button className="link small" onClick={() => setResetOpen(false)}>
+              Close
+            </button>
+          </div>
+          <p className="muted small">
+            This clears every recording and grade from the screen so the next
+            session starts fresh. Your rubric, medications and any previously
+            saved sessions are kept.
+          </p>
+          {origin && (
+            <p className="muted small">
+              This session was opened from the saved session “{origin}”.
+            </p>
+          )}
+          <label className="session-row">
+            <input
+              type="checkbox"
+              checked={saveFirst}
+              onChange={(e) => setSaveFirst(e.target.checked)}
+            />
+            <span>Save this session first (so you can keep these grades)</span>
+          </label>
+          {saveFirst && origin && (
+            <div className="session-save-opts">
+              <label className="session-row">
+                <input
+                  type="radio"
+                  name="savemode"
+                  checked={saveMode === "update"}
+                  onChange={() => setSaveMode("update")}
+                />
+                <span>Update the saved session “{origin}” (recommended)</span>
+              </label>
+              <label className="session-row">
+                <input
+                  type="radio"
+                  name="savemode"
+                  checked={saveMode === "new"}
+                  onChange={() => setSaveMode("new")}
+                />
+                <span>Save as a new session instead</span>
+              </label>
+              {saveMode === "new" && (
+                <label className="session-row">
+                  <span className="label small">
+                    New session name (optional)
+                  </span>
+                  <input
+                    className="input"
+                    value={sessionName}
+                    placeholder="e.g. Fall 2026 — Station A"
+                    onChange={(e) => setSessionName(e.target.value)}
+                  />
+                </label>
+              )}
+            </div>
+          )}
+          {saveFirst && !origin && (
+            <label className="session-row">
+              <span className="label small">Session name (optional)</span>
+              <input
+                className="input"
+                value={sessionName}
+                placeholder="e.g. Fall 2026 — Station A"
+                onChange={(e) => setSessionName(e.target.value)}
+              />
+            </label>
+          )}
+          <div className="session-actions-row">
+            <button
+              className="btn danger"
+              disabled={resetBusy}
+              onClick={startNewSession}
+            >
+              {resetBusy
+                ? "Working…"
+                : updating
+                  ? "Update & clear"
+                  : saveFirst
+                    ? "Save & clear"
+                    : "Clear without saving"}
+            </button>
+            <button
+              className="btn secondary small"
+              onClick={() => setResetOpen(false)}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
 
       {rows && (
         <div className="kpis">
@@ -548,15 +733,26 @@ export default function Recordings() {
                         ))}
                       </select>
                       <button
-                        className="btn secondary"
+                        className="btn secondary small"
                         disabled={busy || (complete && !rerun[r.anon_id])}
                         onClick={() => process(r.anon_id)}
                       >
                         Process
                       </button>
-                      <Link className="btn" to={`/recordings/${r.anon_id}`}>
+                      <Link
+                        className="btn small"
+                        to={`/recordings/${r.anon_id}`}
+                      >
                         {complete ? "Review" : "Open"}
                       </Link>
+                      <button
+                        className="btn ghost-danger small"
+                        disabled={busy}
+                        title="Delete this recording and its results"
+                        onClick={() => removeRecording(r)}
+                      >
+                        Delete
+                      </button>
                     </td>
                   </tr>
                 );
